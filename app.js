@@ -1,6 +1,6 @@
 /* Mi Biblioteca — interfaz inicial */
 const SUPABASE_URL = "https://rqztuxfmjbbaqhihofvx.supabase.co";
-const SUPABASE_ANON_KEY = "REPLACE_WITH_TEST_PUBLISHABLE_KEY";
+const SUPABASE_ANON_KEY = "sb_publishable_fKFQoF9IzYtEqew47r5BVg_TX6bTkUz";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const app = document.getElementById("app");
 const modal = document.getElementById("modal");
