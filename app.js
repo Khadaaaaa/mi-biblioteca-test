@@ -164,7 +164,7 @@ function renderContent(){
   const opened=document.getElementById("recent-open-list");if(opened){opened.className="summary-grid "+(viewMode==="list"?"list-view":"");opened.innerHTML=cards(filter(latestOpened.slice(1,3),false));bind(opened)}
   requestAnimationFrame(equalizeSummaryCards);
 }
-async async function loadData(){
+async function loadData(){
   const {data:profileData,error:profileError}=await db.from("profiles").select("*").eq("id",currentUser.id).single();
   if(profileError)throw profileError;
   currentProfile=profileData;
