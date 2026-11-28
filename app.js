@@ -76,20 +76,25 @@ function profileDialog(){
   const meta=currentUser?.user_metadata||{};
   const firstName=meta.first_name||"";
   const lastName=meta.last_name||"";
-  showModal(`<div class="modal-box"><span class="eyebrow">Tu cuenta</span><h2>Mi perfil</h2><p class="muted">Actualizá tus datos personales. El correo electrónico no se puede modificar.</p><form id="profile-form"><div class="field"><label for="profile-email">Correo electrónico</label><input id="profile-email" type="email" value="${esc(currentUser.email||"")}" disabled></div><div class="field"><label for="profile-first-name">Nombre</label><input id="profile-first-name" name="first_name" type="text" maxlength="60" autocomplete="given-name" value="${esc(firstName)}" required></div><div class="field"><label for="profile-last-name">Apellido</label><input id="profile-last-name" name="last_name" type="text" maxlength="60" autocomplete="family-name" value="${esc(lastName)}" required></div><div class="field"><label for="profile-password">Nueva contraseña (opcional)</label><input id="profile-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Dejar en blanco para no cambiarla"></div><div class="field"><label for="profile-password-confirm">Confirmar nueva contraseña</label><input id="profile-password-confirm" name="password_confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Repetí la nueva contraseña"></div><p id="profile-error" class="muted" role="alert"></p><div class="modal-actions"><button type="button" class="btn ghost" id="cancel-profile">Cancelar</button><button type="submit" class="btn" id="save-profile">Guardar cambios</button></div></form></div>`);
+  showModal(`<div class="modal-box"><span class="eyebrow">Tu cuenta</span><h2>Mi perfil</h2><p class="muted">Actualizá tus datos personales. El correo electrónico no se puede modificar.</p><form id="profile-form"><div class="field"><label for="profile-email">Correo electrónico</label><input id="profile-email" type="email" value="${esc(currentUser.email||"")}" disabled></div><div class="field"><label for="profile-first-name">Nombre</label><input id="profile-first-name" name="first_name" type="text" maxlength="60" autocomplete="given-name" value="${esc(firstName)}" required></div><div class="field"><label for="profile-last-name">Apellido</label><input id="profile-last-name" name="last_name" type="text" maxlength="60" autocomplete="family-name" value="${esc(lastName)}" required></div><div class="field"><label for="profile-current-password">Contraseña actual</label><input id="profile-current-password" name="current_password" type="password" autocomplete="current-password" placeholder="Necesaria solo si cambiás la contraseña"></div><div class="field"><label for="profile-password">Nueva contraseña (opcional)</label><input id="profile-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Dejar en blanco para no cambiarla"></div><div class="field"><label for="profile-password-confirm">Confirmar nueva contraseña</label><input id="profile-password-confirm" name="password_confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Repetí la nueva contraseña"></div><p id="profile-error" class="muted" role="alert"></p><div class="modal-actions"><button type="button" class="btn ghost" id="cancel-profile">Cancelar</button><button type="submit" class="btn" id="save-profile">Guardar cambios</button></div></form></div>`);
   const form=document.getElementById("profile-form");
   document.getElementById("cancel-profile").onclick=closeModal;
   form.onsubmit=async e=>{
     e.preventDefault();
     const first=form.elements.first_name.value.trim(),last=form.elements.last_name.value.trim();
-    const password=form.elements.password.value,passwordConfirm=form.elements.password_confirm.value;
+    const password=form.elements.password.value,passwordConfirm=form.elements.password_confirm.value,currentPassword=form.elements.current_password.value;
     const error=document.getElementById("profile-error"),button=document.getElementById("save-profile");
     error.textContent="";
     if(!first||!last){error.textContent="Ingresá tu nombre y apellido.";return}
     if(password!==passwordConfirm){error.textContent="Las contraseñas no coinciden.";return}
     if(password&&password.length<6){error.textContent="La contraseña debe tener al menos 6 caracteres.";return}
+    if(password&&!currentPassword){error.textContent="Ingresá tu contraseña actual para poder cambiarla.";return}
     button.disabled=true;button.textContent="Guardando…";
     try{
+      if(password){
+        const {error:reauthError}=await db.auth.signInWithPassword({email:currentUser.email,password:currentPassword});
+        if(reauthError)throw new Error("La contraseña actual no es correcta.");
+      }
       const attributes={data:{...meta,first_name:first,last_name:last,full_name:first+" "+last}};
       if(password)attributes.password=password;
       const {data,error:err}=await db.auth.updateUser(attributes);
