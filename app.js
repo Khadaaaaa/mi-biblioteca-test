@@ -23,9 +23,42 @@ function closeModal(){modal.close();modalContent.innerHTML=""}
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 
 function medicalIllustration(){return `<svg class="medical-art" viewBox="0 0 420 270" fill="none" aria-hidden="true"><path d="M40 220C85 180 90 80 170 65C250 50 260 155 330 130C365 117 380 80 395 55" stroke="#c9b9e8" stroke-width="2" stroke-dasharray="5 8"/><rect x="125" y="28" width="168" height="210" rx="24" fill="#eee8f8"/><rect x="145" y="49" width="128" height="168" rx="16" fill="#fff" stroke="#ded4ef" stroke-width="2"/><path d="M184 49V37C184 30 190 24 197 24H221C228 24 234 30 234 37V49" stroke="#b5a3d8" stroke-width="5"/><path d="M209 88V174M166 131H252" stroke="#b6a5dc" stroke-width="13" stroke-linecap="round"/><circle cx="90" cy="90" r="27" fill="#e4eff8"/><path d="M90 77V103M77 90H103" stroke="#8aabc4" stroke-width="5" stroke-linecap="round"/><circle cx="335" cy="195" r="32" fill="#e3f1e9"/><path d="M335 178V212M318 195H352" stroke="#85b69b" stroke-width="5" stroke-linecap="round"/><path d="M60 194C72 181 87 181 99 194M318 53C330 40 345 40 357 53" stroke="#d9c9ee" stroke-width="5" stroke-linecap="round"/></svg>`}
-function renderLogin(){app.innerHTML=`<main class="login-wrap"><section class="login-art"><span class="eyebrow">Un espacio para aprender</span><h1>Mi Biblioteca<span style="color:var(--accent)">.</span></h1><p>Todos tus resúmenes, materias y apuntes interactivos en un solo lugar. Un espacio tranquilo para organizar lo que estás aprendiendo.</p>${medicalIllustration()}</section><section class="login-card"><span class="eyebrow">Bienvenida</span><h2>Ingresá a tu espacio</h2><p class="muted">Usá tu correo y contraseña para continuar.</p><form id="login-form"><div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="username" placeholder="tu@correo.com" required></div><div class="field"><label for="password">Contraseña</label><div class="password-field-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required><button class="password-toggle" id="toggle-password" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="visibility-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button class="btn full" type="submit">Ingresar a mi biblioteca</button><p id="login-error" class="muted" role="alert"></p></form></section></main>`;
-const passwordInput=document.getElementById("password"),passwordToggle=document.getElementById("toggle-password");passwordToggle.onclick=()=>{const visible=passwordInput.type==="password";passwordInput.type=visible?"text":"password";passwordToggle.setAttribute("aria-label",visible?"Ocultar contraseña":"Mostrar contraseña");passwordToggle.title=visible?"Ocultar contraseña":"Mostrar contraseña";passwordToggle.innerHTML=visible?"<svg class=\"visibility-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8\"/><path d=\"M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8\"/></svg>":"<svg class=\"visibility-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>"};
-document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),error=document.getElementById("login-error");button.disabled=true;button.textContent="Ingresando…";error.textContent="";try{const {data,error:err}=await db.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});if(err)throw err;currentUser=data.user;if(!currentUser)throw new Error("Supabase inició sesión, pero no devolvió los datos del usuario.");enterLibrary(currentUser)}catch(err){console.error("Error al ingresar:",err);error.textContent=err.message==="Invalid login credentials"?"El correo o la contraseña no son correctos.":err.message;button.disabled=false;button.textContent="Ingresar a mi biblioteca"}})}
+function renderLogin(){
+  let mode="login";
+  const renderForm=()=>{
+    const signup=mode==="signup";
+    app.innerHTML=`<main class="login-wrap"><section class="login-art"><span class="eyebrow">Un espacio para aprender</span><h1>Mi Biblioteca<span style="color:var(--accent)">.</span></h1><p>Todos tus resúmenes, materias y apuntes interactivos en un solo lugar. Un espacio tranquilo para organizar lo que estás aprendiendo.</p>${medicalIllustration()}</section><section class="login-card"><span class="eyebrow">${signup?"Crear cuenta":"Bienvenida"}</span><h2>${signup?"Creá tu espacio de estudio":"Ingresá a tu espacio"}</h2><p class="muted">${signup?"Registrate con tu correo y elegí una contraseña.":"Usá tu correo y contraseña para continuar."}</p><form id="login-form"><div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></div><div class="field"><label for="password">Contraseña</label><div class="password-field-wrap"><input id="password" name="password" type="password" autocomplete="${signup?"new-password":"current-password"}" placeholder="${signup?"Elegí una contraseña":"Tu contraseña"}" minlength="6" required><button class="password-toggle" id="toggle-password" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="visibility-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button class="btn full" id="auth-submit" type="submit">${signup?"Crear mi cuenta":"Ingresar a mi biblioteca"}</button><p id="login-error" class="muted" role="alert"></p></form><p class="muted" style="text-align:center;margin-top:14px">${signup?"¿Ya tenés cuenta?":"¿Todavía no tenés cuenta?"} <button class="btn ghost" id="auth-switch" type="button">${signup?"Iniciar sesión":"Crear cuenta"}</button></p></section></main>`;
+    const passwordInput=document.getElementById("password"),passwordToggle=document.getElementById("toggle-password");
+    passwordToggle.onclick=()=>{const visible=passwordInput.type==="password";passwordInput.type=visible?"text":"password";passwordToggle.setAttribute("aria-label",visible?"Ocultar contraseña":"Mostrar contraseña");passwordToggle.title=visible?"Ocultar contraseña":"Mostrar contraseña";passwordToggle.innerHTML=visible?"<svg class=\\"visibility-icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\"><path d=\\"m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8\\"/><path d=\\"M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8\\"/></svg>":"<svg class=\\"visibility-icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\"><path d=\\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z\\"/><circle cx=\\"12\\" cy=\\"12\\" r=\\"3\\"/></svg>"};
+    document.getElementById("auth-switch").onclick=()=>{mode=signup?"login":"signup";renderForm()};
+    document.getElementById("login-form").addEventListener("submit",async e=>{
+      e.preventDefault();
+      const form=e.currentTarget,button=document.getElementById("auth-submit"),error=document.getElementById("login-error");
+      button.disabled=true;button.textContent=signup?"Creando cuenta…":"Ingresando…";error.textContent="";
+      try{
+        const email=form.elements.email.value.trim(),password=form.elements.password.value;
+        if(signup){
+          const {data,error:err}=await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
+          if(err)throw err;
+          if(data.session&&data.user){currentUser=data.user;enterLibrary(data.user);return}
+          error.textContent="¡Cuenta creada! Revisá tu correo electrónico y confirmá la dirección para poder iniciar sesión.";
+          button.disabled=false;button.textContent="Crear mi cuenta";
+        }else{
+          const {data,error:err}=await db.auth.signInWithPassword({email,password});
+          if(err)throw err;
+          currentUser=data.user;
+          if(!currentUser)throw new Error("Supabase inició sesión, pero no devolvió los datos del usuario.");
+          enterLibrary(currentUser);
+        }
+      }catch(err){
+        console.error(signup?"Error al registrarse:":"Error al ingresar:",err);
+        error.textContent=err.message==="Invalid login credentials"?"El correo o la contraseña no son correctos.":err.message;
+        button.disabled=false;button.textContent=signup?"Crear mi cuenta":"Ingresar a mi biblioteca";
+      }
+    });
+  };
+  renderForm();
+}
 
 const homeGreetings=[
   ["¡Qué bueno verte de nuevo!","Tu espacio de estudio está listo para seguir creciendo."],
