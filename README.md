@@ -10,3 +10,5 @@ Entorno privado e independiente para desarrollo y pruebas.
 ## Ejecución local
 
 Configurar la clave publishable de TEST en app.js y ejecutar con un servidor estático local.
+
+<!-- Trigger de reconstruccion de GitHub Pages -->
