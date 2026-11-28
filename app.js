@@ -56,7 +56,7 @@ function renderLogin(){
         }
       }catch(err){
         console.error(signup?"Error al registrarse:":"Error al ingresar:",err);
-        error.textContent=err.message==="Invalid login credentials"?"El correo o la contraseña no son correctos.":err.message;
+        error.textContent=err.message==="Invalid login credentials"?"El correo o la contraseña no son correctos.":(!signup&&(err.code==="user_banned"||/user is banned|banned/i.test(err.message||""))?"Esta cuenta se encuentra desactivada. Si creés que esto es un error, por favor comunicate con un administrador.":err.message);
         button.disabled=false;button.textContent=signup?"Crear mi cuenta":"Ingresar a mi biblioteca";
       }
     });
