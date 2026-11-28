@@ -109,25 +109,22 @@ function adminViewUserDialog(user){
   if(!isAdmin||!user)return;
   const fullName=[user.first_name,user.last_name].filter(Boolean).join(" ")||"—";
   const roleLabel=user.role==="admin"?"Administrador":user.role==="creator"?"Creador":"Estudiante";
-  const stats=user.contentStats||{};
-  showModal(`<div class="modal-box"><span class="eyebrow">Administración de usuarios</span><h2>Información del usuario</h2><div class="admin-user-details"><div><span class="muted">Nombre y apellido</span><strong>${esc(fullName)}</strong></div><div><span class="muted">Correo electrónico</span><strong>${esc(user.email||"—")}</strong></div><div><span class="muted">Rol</span><strong>${roleLabel}</strong></div><div><span class="muted">Estado de la cuenta</span><strong>${user.is_active?"Activa":"Desactivada"}</strong></div><div><span class="muted">Fecha de registro</span><strong>${dateLabel(user.created_at)}</strong></div><div><span class="muted">Materias creadas</span><strong>${stats.subjects_created??0}</strong></div><div><span class="muted">Resúmenes cargados</span><strong>${stats.summaries_uploaded??0}</strong></div><div><span class="muted">Última actualización de contenido</span><strong>${stats.last_content_update?dateLabel(stats.last_content_update):"Sin actividad registrada"}</strong></div></div><div class="modal-actions"><button type="button" class="btn" id="close-admin-user-details">Cerrar</button></div></div>`);
+  showModal(`<div class="modal-box"><span class="eyebrow">Administración de usuarios</span><h2>Información del usuario</h2><div class="admin-user-details"><div><span class="muted">Nombre y apellido</span><strong>${esc(fullName)}</strong></div><div><span class="muted">Correo electrónico</span><strong>${esc(user.email||"—")}</strong></div><div><span class="muted">Rol</span><strong>${roleLabel}</strong></div><div><span class="muted">Estado de la cuenta</span><strong>${user.is_active?"Activa":"Desactivada"}</strong></div><div><span class="muted">Fecha de registro</span><strong>${dateLabel(user.created_at)}</strong></div></div><div class="modal-actions"><button type="button" class="btn" id="close-admin-user-details">Cerrar</button></div></div>`);
   document.getElementById("close-admin-user-details").onclick=closeModal;
 }
 function adminEditUserDialog(user){
   if(!isAdmin||!user||user.role==="admin")return;
-  showModal(`<div class="modal-box"><span class="eyebrow">Administración de usuarios</span><h2>Modificar usuario</h2><p class="muted">${esc(user.email)}.</p><form id="admin-user-form"><div class="field"><label for="admin-user-role">Rol</label><select id="admin-user-role" name="role"><option value="student" ${user.role==="student"?"selected":""}>Estudiante</option><option value="creator" ${user.role==="creator"?"selected":""}>Creador</option></select></div><div class="field"><label for="admin-user-first">Nombre</label><input id="admin-user-first" name="first_name" maxlength="60" required value="${esc(user.first_name||"")}"></div><div class="field"><label for="admin-user-last">Apellido</label><input id="admin-user-last" name="last_name" maxlength="60" required value="${esc(user.last_name||"")}"></div><label class="pastel-toggle"><input type="checkbox" id="admin-reset-password"> Restablecer contraseña y generar una temporal</label><p class="muted">Si marcás esta opción, el usuario deberá elegir una contraseña nueva al ingresar.</p><p id="admin-user-error" class="muted" role="alert"></p><div class="modal-actions"><button type="button" class="btn ghost" id="admin-user-cancel">Cancelar</button><button type="submit" class="btn" id="admin-user-save">Guardar cambios</button></div></form></div>`);
+  showModal(`<div class="modal-box"><span class="eyebrow">Administración de usuarios</span><h2>Modificar usuario</h2><p class="muted">${esc(user.email)}.</p><form id="admin-user-form"><div class="field"><label for="admin-user-first">Nombre</label><input id="admin-user-first" name="first_name" maxlength="60" required value="${esc(user.first_name||"")}"></div><div class="field"><label for="admin-user-last">Apellido</label><input id="admin-user-last" name="last_name" maxlength="60" required value="${esc(user.last_name||"")}"></div><label class="pastel-toggle"><input type="checkbox" id="admin-reset-password"> Restablecer contraseña y generar una temporal</label><p class="muted">Si marcás esta opción, el usuario deberá elegir una contraseña nueva al ingresar.</p><p id="admin-user-error" class="muted" role="alert"></p><div class="modal-actions"><button type="button" class="btn ghost" id="admin-user-cancel">Cancelar</button><button type="submit" class="btn" id="admin-user-save">Guardar cambios</button></div></form></div>`);
   const form=document.getElementById("admin-user-form");
   document.getElementById("admin-user-cancel").onclick=closeModal;
   form.onsubmit=async e=>{
     e.preventDefault();
     const first=form.elements.first_name.value.trim(),last=form.elements.last_name.value.trim();
-    const reset=document.getElementById("admin-reset-password").checked,role=form.elements.role.value;
+    const reset=document.getElementById("admin-reset-password").checked;
     const error=document.getElementById("admin-user-error"),button=document.getElementById("admin-user-save");
     if(!first||!last){error.textContent="Ingresá nombre y apellido.";return}
     button.disabled=true;button.textContent="Guardando…";error.textContent="";
     try{
-      const {data:roleData,error:roleError}=await db.functions.invoke("admin-manage-user",{body:{action:"set_role",user_id:user.id,role}});
-      if(roleError)throw roleError;if(roleData?.error)throw new Error(roleData.error);
       const {data,error:fnError}=await db.functions.invoke("admin-manage-user",{body:{user_id:user.id,first_name:first,last_name:last,reset_password:reset}});
       if(fnError)throw fnError;
       if(data?.error)throw new Error(data.error);
@@ -243,7 +240,7 @@ async function loadData(){
   isAdmin=profileData.role==="admin";
   isCreator=profileData.role==="creator";
   if(!isAdmin&&currentSection==="admin")currentSection="library";
-  if(isAdmin){const [{data:usersData,error:usersError},{data:statsData,error:statsError}]=await Promise.all([db.from("profiles").select("*").order("created_at",{ascending:false}),db.rpc("admin_user_content_stats")]);if(usersError)throw usersError;if(statsError)throw statsError;const statsById=new Map((statsData||[]).map(x=>[x.user_id,x]));adminUsers=(usersData||[]).map(u=>({...u,contentStats:statsById.get(u.id)||{}}))}else adminUsers=[];
+  if(isAdmin){const {data:usersData,error:usersError}=await db.from("profiles").select("*").order("created_at",{ascending:false});if(usersError)throw usersError;adminUsers=usersData||[]}else adminUsers=[];
   const [sr,rr,ar]=await Promise.all([
     db.from("subjects").select("*").order("created_at",{ascending:false}),
     db.from("summaries").select("*").order("created_at",{ascending:false}),
