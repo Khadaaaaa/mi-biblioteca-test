@@ -366,3 +366,26 @@
   .admin-row-actions{width:min(58%,220px)}
   .admin-users-table .academic-status{max-width:60%}
 }
+
+
+/* Tabla de administración simplificada y ficha completa en ventana emergente */
+.admin-users-table th:nth-child(1),.admin-users-table td:nth-child(1){width:32%}
+.admin-users-table th:nth-child(2),.admin-users-table td:nth-child(2){width:38%}
+.admin-users-table th:nth-child(3),.admin-users-table td:nth-child(3){width:30%}
+.admin-row-actions{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+.admin-row-actions .btn{width:auto}
+.admin-user-details{display:grid;gap:14px;margin:22px 0}
+.admin-user-details>div{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line);min-width:0}
+.admin-user-details strong{font-size:14px;overflow-wrap:anywhere;font-weight:650}
+@media(max-width:1050px){
+  .admin-users-table th:nth-child(1),.admin-users-table td:nth-child(1){width:30%}
+  .admin-users-table th:nth-child(2),.admin-users-table td:nth-child(2){width:37%}
+  .admin-users-table th:nth-child(3),.admin-users-table td:nth-child(3){width:33%}
+}
+@media(max-width:760px){
+  .admin-users-table td:nth-child(1)::before{content:"Nombre y apellido"}
+  .admin-users-table td:nth-child(2)::before{content:"Correo electrónico"}
+  .admin-users-table td:nth-child(3)::before{content:"Acciones"}
+  .admin-row-actions{width:auto;max-width:62%;flex-direction:column;align-items:stretch}
+  .admin-row-actions .btn{width:100%}
+}
