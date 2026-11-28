@@ -163,7 +163,8 @@ function forcePasswordChangeDialog(){
 function renderShell(){
   if(currentSection==="admin"&&!isAdmin)currentSection="library";
   const email=currentUser.email||"",name=displayName();
-  const homeView=!activeSubject&&!showTrash&&currentSection==="library";\n  const canManageContent=isAdmin||isCreator;
+  const homeView=!activeSubject&&!showTrash&&currentSection==="library";
+  const canManageContent=isAdmin||isCreator;
   const visibleAdminUsers=adminUsers.filter(u=>u.id!==currentUser?.id);
   const filteredAdminUsers=visibleAdminUsers.filter(u=>!adminUserSearch||[u.first_name,u.last_name,u.email].join(" ").toLocaleLowerCase("es").includes(adminUserSearch.toLocaleLowerCase("es")));
   const sortedAdminUsers=[...filteredAdminUsers].sort((a,b)=>{
