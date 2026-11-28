@@ -306,3 +306,16 @@
   overflow:visible;
   overflow-wrap:anywhere;
 }
+
+
+/* Herramientas del panel de administración */
+.admin-user-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;max-width:100%}
+.admin-user-search{min-width:230px;max-width:320px;flex:1}
+.admin-row-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-row-actions .btn{padding:8px 11px;font-size:12px;white-space:nowrap}
+@media(max-width:760px){
+  .admin-user-tools{width:100%;justify-content:stretch;align-items:stretch}
+  .admin-user-search{min-width:100%;max-width:none;flex-basis:100%}
+  .admin-user-tools .toolbar-select{max-width:none;flex:1}
+  .admin-row-actions{min-width:150px}
+}
