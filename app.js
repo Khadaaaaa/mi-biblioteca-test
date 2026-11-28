@@ -154,7 +154,8 @@ function renderShell(){
   if(currentSection==="admin"&&!isAdmin)currentSection="library";
   const email=currentUser.email||"",name=displayName();
   const homeView=!activeSubject&&!showTrash&&currentSection==="library";
-  const filteredAdminUsers=adminUsers.filter(u=>!adminUserSearch||[u.first_name,u.last_name,u.email].join(" ").toLocaleLowerCase("es").includes(adminUserSearch.toLocaleLowerCase("es")));\n  const sortedAdminUsers=[...filteredAdminUsers].sort((a,b)=>{
+  const filteredAdminUsers=adminUsers.filter(u=>!adminUserSearch||[u.first_name,u.last_name,u.email].join(" ").toLocaleLowerCase("es").includes(adminUserSearch.toLocaleLowerCase("es")));
+  const sortedAdminUsers=[...filteredAdminUsers].sort((a,b)=>{
     const nameA=[a.first_name,a.last_name].filter(Boolean).join(" ").trim()||a.email||"";
     const nameB=[b.first_name,b.last_name].filter(Boolean).join(" ").trim()||b.email||"";
     if(adminSortMode==="name-az")return nameA.localeCompare(nameB,"es",{sensitivity:"base"});
