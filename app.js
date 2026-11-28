@@ -108,7 +108,8 @@ function profileDialog(){
 function adminViewUserDialog(user){
   if(!isAdmin||!user)return;
   const fullName=[user.first_name,user.last_name].filter(Boolean).join(" ")||"—";
-  const roleLabel=user.role==="admin"?"Administrador":user.role==="creator"?"Creador":"Estudiante";\n  const stats=user.contentStats||{};
+  const roleLabel=user.role==="admin"?"Administrador":user.role==="creator"?"Creador":"Estudiante";
+  const stats=user.contentStats||{};
   showModal(`<div class="modal-box"><span class="eyebrow">Administración de usuarios</span><h2>Información del usuario</h2><div class="admin-user-details"><div><span class="muted">Nombre y apellido</span><strong>${esc(fullName)}</strong></div><div><span class="muted">Correo electrónico</span><strong>${esc(user.email||"—")}</strong></div><div><span class="muted">Rol</span><strong>${roleLabel}</strong></div><div><span class="muted">Estado de la cuenta</span><strong>${user.is_active?"Activa":"Desactivada"}</strong></div><div><span class="muted">Fecha de registro</span><strong>${dateLabel(user.created_at)}</strong></div><div><span class="muted">Materias creadas</span><strong>${stats.subjects_created??0}</strong></div><div><span class="muted">Resúmenes cargados</span><strong>${stats.summaries_uploaded??0}</strong></div><div><span class="muted">Última actualización de contenido</span><strong>${stats.last_content_update?dateLabel(stats.last_content_update):"Sin actividad registrada"}</strong></div></div><div class="modal-actions"><button type="button" class="btn" id="close-admin-user-details">Cerrar</button></div></div>`);
   document.getElementById("close-admin-user-details").onclick=closeModal;
 }
@@ -125,7 +126,9 @@ function adminEditUserDialog(user){
     if(!first||!last){error.textContent="Ingresá nombre y apellido.";return}
     button.disabled=true;button.textContent="Guardando…";error.textContent="";
     try{
-      const {data:roleData,error:roleError}=await db.functions.invoke("admin-manage-user",{body:{action:"set_role",user_id:user.id,role}});\n      if(roleError)throw roleError;if(roleData?.error)throw new Error(roleData.error);\n      const {data,error:fnError}=await db.functions.invoke("admin-manage-user",{body:{user_id:user.id,first_name:first,last_name:last,reset_password:reset}});
+      const {data:roleData,error:roleError}=await db.functions.invoke("admin-manage-user",{body:{action:"set_role",user_id:user.id,role}});
+      if(roleError)throw roleError;if(roleData?.error)throw new Error(roleData.error);
+      const {data,error:fnError}=await db.functions.invoke("admin-manage-user",{body:{user_id:user.id,first_name:first,last_name:last,reset_password:reset}});
       if(fnError)throw fnError;
       if(data?.error)throw new Error(data.error);
       if(reset){
@@ -236,7 +239,8 @@ async function loadData(){
   if(profileError){if(profileError.code==="PGRST116"){await db.auth.signOut();throw new Error("Esta cuenta está desactivada o ya no tiene acceso. Contactá al administrador.")}throw profileError;}
   if(!profileData.is_active){await db.auth.signOut();throw new Error("Esta cuenta está desactivada. Contactá al administrador.");}
   currentProfile=profileData;
-  isAdmin=profileData.role==="admin";\n  isCreator=profileData.role==="creator";
+  isAdmin=profileData.role==="admin";
+  isCreator=profileData.role==="creator";
   if(!isAdmin&&currentSection==="admin")currentSection="library";
   if(isAdmin){const [{data:usersData,error:usersError},{data:statsData,error:statsError}]=await Promise.all([db.from("profiles").select("*").order("created_at",{ascending:false}),db.rpc("admin_user_content_stats")]);if(usersError)throw usersError;if(statsError)throw statsError;const statsById=new Map((statsData||[]).map(x=>[x.user_id,x]));adminUsers=(usersData||[]).map(u=>({...u,contentStats:statsById.get(u.id)||{}}))}else adminUsers=[];
   const [sr,rr,ar]=await Promise.all([
