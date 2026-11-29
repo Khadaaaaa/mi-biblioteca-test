@@ -405,3 +405,58 @@
 .student-study-status.status-pendiente:hover,.student-study-status.status-pendiente:focus{background-color:#f5f1fa}
 .student-study-status.status-en-estudio:hover,.student-study-status.status-en-estudio:focus{background-color:#fff6e4}
 .student-study-status.status-estudiado:hover,.student-study-status.status-estudiado:focus{background-color:#edf8f0}
+
+/* Recuperación de contraseña y feedback accesible */
+.login-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:16px;text-align:center}
+.text-link{border:0;background:transparent;color:var(--accent-dark);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:7px}
+.text-link:hover{color:var(--accent)}
+.form-feedback{min-height:1.5em;margin:10px 0 0;color:var(--accent-dark);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.confirm-box .modal-actions .btn.danger{background:#f6dfe2;color:#913d4b}
+.avatar-button{position:relative;padding:0;border:2px solid transparent;cursor:pointer;flex:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.avatar-button:hover,.avatar-button:focus-visible{transform:translateY(-2px) scale(1.04);border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
+.avatar-button:active{transform:scale(.97)}
+.avatar-button .avatar-hint{position:absolute;right:0;top:calc(100% + 7px);z-index:5;padding:4px 8px;border-radius:7px;background:var(--text);color:var(--surface);font-size:10px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-3px);transition:.16s}
+.avatar-button:hover .avatar-hint,.avatar-button:focus-visible .avatar-hint{opacity:1;transform:translateY(0)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+@media(max-width:760px){
+ .login-wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 16px;align-content:center}
+ .login-art{max-width:620px;margin:0 auto;text-align:center}
+ .login-art h1{font-size:clamp(34px,9vw,48px);margin:8px 0}
+ .login-art p{font-size:14px;margin:0 auto;max-width:460px}
+ .medical-art{display:none}
+ .login-card{width:100%;max-width:520px;margin:0 auto;padding:24px 20px;border-radius:20px}
+ .login-card h2{font-size:23px}
+ .app-layout{min-height:100dvh}
+ .side-nav nav{gap:5px}
+ .nav-item{min-width:0;flex:1;font-size:13px}
+ .topbar{gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+ .top-actions{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+ .top-actions>.user-email{display:none}
+ .page-brand{font-size:17px;gap:8px}
+ .page-brand .brand-mark{width:34px;height:34px}
+ .avatar-button{width:40px;height:40px}
+ .toolbar{flex-wrap:wrap;align-items:stretch;gap:8px}
+ .toolbar .search-wrap{flex:1 1 100%;min-width:100%}
+ .toolbar .toolbar-select,.toolbar>.btn{flex:1 1 calc(50% - 8px);min-width:0;max-width:none}
+ .section-head{align-items:flex-start;flex-wrap:wrap}
+ .subject-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+ .summary-grid:not(.list-view){grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+ .modal{max-height:calc(100dvh - 20px);overflow-y:auto}
+ .modal-box{padding:21px 17px;border-radius:18px}
+ .modal-actions{flex-wrap:wrap}
+ .modal-actions .btn{flex:1 1 auto}
+ .viewer-head{gap:8px;padding:10px 12px;flex-wrap:wrap}
+ .viewer-head .btn{padding:9px 11px}
+ .academic-table-wrap{max-width:100%}
+}
+@media(max-width:420px){
+ .app-layout>.app-shell{padding:14px 12px 36px}
+ .topbar{margin-bottom:16px}
+ .page-brand{font-size:15px}
+ .page-brand .brand-mark{width:30px;height:30px}
+ .side-nav{padding:10px 8px}
+ .nav-item{padding:9px 5px;font-size:12px}
+ .login-wrap{padding:18px 12px}
+ .login-card{padding:20px 16px}
+ .toolbar .toolbar-select,.toolbar>.btn{flex-basis:100%}
+}
