@@ -130,7 +130,7 @@ async function adminSubjectAccessDialog(user){
       save.disabled=true;save.textContent="Guardando…";errorBox.textContent="";
       try{
         if(remove.length){const {error:e}=await db.from("subject_members").delete().eq("user_id",user.id).in("subject_id",remove);if(e)throw e;}
-        if(add.length){const {error:e}=await db.from("subject_members").insert(add.map(subject_id=>({subject_id,user_id:user.id,added_by:currentUser.id})));if(e)throw e;}
+        if(add.length){const {error:e}=await db.from("subject_members").insert(add.map(subject_id=>({subject_id,user_id:user.id,role:"viewer",added_by:currentUser.id})));if(e)throw e;}
         closeModal();await refresh();toast("Permisos de visualización actualizados.");
       }catch(e){errorBox.textContent=e.message||"No se pudieron guardar los permisos.";save.disabled=false;save.textContent="Guardar permisos";}
     };
