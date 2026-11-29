@@ -460,3 +460,15 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
  .login-card{padding:20px 16px}
  .toolbar .toolbar-select,.toolbar>.btn{flex-basis:100%}
 }
+
+/* Indicar que el título de la biblioteca permite volver al inicio */
+.page-brand{position:relative;align-items:center;gap:10px;padding:5px 9px 5px 5px;margin-left:-5px;border-radius:14px;cursor:pointer;user-select:none;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.page-brand .brand-title-text{font-weight:800;letter-spacing:-.035em}
+.page-brand:hover,.page-brand:focus-visible{background:color-mix(in srgb,var(--accent) 9%,transparent);transform:translateY(-1px);box-shadow:0 3px 12px color-mix(in srgb,var(--accent) 10%,transparent);outline:none}
+.page-brand:active{transform:translateY(0) scale(.985)}
+.page-brand:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+.page-brand .brand-mark{transition:transform .2s ease,box-shadow .2s ease}
+.page-brand:hover .brand-mark,.page-brand:focus-visible .brand-mark{transform:rotate(-9deg) scale(1.06);box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 18%,transparent)}
+.page-brand .home-hint{position:absolute;left:calc(100% + 5px);top:50%;z-index:8;transform:translate(-4px,-50%);padding:5px 9px;border-radius:8px;background:var(--text);color:var(--surface);font-size:10px;font-weight:700;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.page-brand:hover .home-hint,.page-brand:focus-visible .home-hint{opacity:1;transform:translate(0,-50%)}
+@media(max-width:760px){.page-brand .home-hint{left:50%;top:calc(100% + 6px);transform:translate(-50%,-3px)}.page-brand:hover .home-hint,.page-brand:focus-visible .home-hint{transform:translate(-50%,0)}}
