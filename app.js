@@ -95,47 +95,75 @@ function profileDialog(){
   const meta=currentUser?.user_metadata||{};
   const firstName=meta.first_name||"";
   const lastName=meta.last_name||"";
-  showModal(`<div class="modal-box"><span class="eyebrow">Tu cuenta</span><h2>Mi perfil</h2><p class="muted">Actualizá tus datos personales. El correo electrónico no se puede modificar.</p><form id="profile-form"><div class="profile-photo-editor"><div class="avatar profile-photo-preview">${avatarMarkup(displayName())}</div><div class="field"><strong class="profile-photo-label">Foto de perfil</strong><input id="profile-photo" class="profile-photo-input" name="avatar" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Seleccionar nueva foto de perfil"><button class="btn secondary profile-photo-button" id="change-profile-photo" type="button">${meta.avatar_path?"Cambiar foto":"Elegir foto"}</button><small class="muted">JPG, PNG o WebP. Máximo 2 MB.</small></div></div><div class="field"><label for="profile-email">Correo electrónico</label><input id="profile-email" type="email" value="${esc(currentUser.email||"")}" disabled></div><div class="field"><label for="profile-first-name">Nombre</label><input id="profile-first-name" name="first_name" type="text" maxlength="60" autocomplete="given-name" value="${esc(firstName)}" required></div><div class="field"><label for="profile-last-name">Apellido</label><input id="profile-last-name" name="last_name" type="text" maxlength="60" autocomplete="family-name" value="${esc(lastName)}" required></div><div class="field"><label for="profile-current-password">Contraseña actual</label><input id="profile-current-password" name="current_password" type="password" autocomplete="current-password" placeholder="Necesaria solo si cambiás la contraseña"></div><div class="field"><label for="profile-password">Nueva contraseña (opcional)</label><input id="profile-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Dejar en blanco para no cambiarla"></div><div class="field"><label for="profile-password-confirm">Confirmar nueva contraseña</label><input id="profile-password-confirm" name="password_confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Repetí la nueva contraseña"></div><p id="profile-error" class="muted" role="alert"></p><div class="modal-actions"><button type="button" class="btn ghost" id="cancel-profile">Cancelar</button><button type="submit" class="btn" id="save-profile">Guardar cambios</button></div></form></div>`);
-  const form=document.getElementById("profile-form");
-  const photoInput=document.getElementById("profile-photo");
-  document.getElementById("change-profile-photo").onclick=()=>photoInput.click();
-  photoInput.onchange=()=>{const file=photoInput.files?.[0];if(!file)return;const preview=document.querySelector(".profile-photo-preview");if(preview){let img=preview.querySelector("img");if(!img){img=document.createElement("img");img.className="avatar-photo";preview.prepend(img)}img.src=URL.createObjectURL(file);const initialsEl=preview.querySelector(".avatar-initials");if(initialsEl)initialsEl.hidden=true}};
-  document.getElementById("cancel-profile").onclick=closeModal;
-  form.onsubmit=async e=>{
-    e.preventDefault();
-    const first=form.elements.first_name.value.trim(),last=form.elements.last_name.value.trim();
-    const password=form.elements.password.value,passwordConfirm=form.elements.password_confirm.value,currentPassword=form.elements.current_password.value;
-    const error=document.getElementById("profile-error"),button=document.getElementById("save-profile");
-    error.textContent="";
-    if(!first||!last){error.textContent="Ingresá tu nombre y apellido.";return}
-    if(password!==passwordConfirm){error.textContent="Las contraseñas no coinciden.";return}
-    if(password&&password.length<6){error.textContent="La contraseña debe tener al menos 6 caracteres.";return}
-    if(password&&!currentPassword){error.textContent="Ingresá tu contraseña actual para poder cambiarla.";return}
-    const avatarFile=photoInput.files?.[0]||null;
-    if(avatarFile&&(!["image/jpeg","image/png","image/webp"].includes(avatarFile.type)||avatarFile.size>2*1024*1024)){error.textContent="La foto debe ser JPG, PNG o WebP y pesar como máximo 2 MB.";return}
-    button.disabled=true;button.textContent="Guardando…";
-    try{
-      if(password){
-        const {error:reauthError}=await db.auth.signInWithPassword({email:currentUser.email,password:currentPassword});
-        if(reauthError)throw new Error("La contraseña actual no es correcta.");
-      }
-      let avatarPath=meta.avatar_path||null;
-      if(avatarFile){
-        const extension=avatarFile.type==="image/png"?"png":avatarFile.type==="image/webp"?"webp":"jpg";
-        avatarPath=currentUser.id+"/avatar."+extension;
-        const {error:uploadError}=await db.storage.from("profile-avatars").upload(avatarPath,avatarFile,{upsert:true,contentType:avatarFile.type,cacheControl:"3600"});
+  const fullName=[firstName,lastName].filter(Boolean).join(" ").trim()||"Usuario";
+  const renderView=()=>{
+    const avatarUrl=meta.avatar_path?db.storage.from("profile-avatars").getPublicUrl(meta.avatar_path).data.publicUrl+"?v="+encodeURIComponent(meta.avatar_updated_at||"1"):"";
+    showModal(`<div class="modal-box profile-view-box"><span class="eyebrow">Tu cuenta</span><h2>Mi perfil</h2><div class="profile-overview"><div class="avatar profile-overview-avatar">${avatarMarkup(fullName)}</div><label class="btn secondary profile-overview-photo-button" for="profile-view-photo">${meta.avatar_path?"Cambiar foto de perfil":"Agregar foto de perfil"}</label><input id="profile-view-photo" class="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Seleccionar nueva foto de perfil"><p class="muted profile-photo-note">JPG, PNG o WebP. Máximo 2 MB.</p><div class="profile-overview-details"><div class="profile-overview-item"><span>Nombre</span><strong>${esc(firstName||"—")}</strong></div><div class="profile-overview-item"><span>Apellido</span><strong>${esc(lastName||"—")}</strong></div><div class="profile-overview-item"><span>Correo electrónico</span><strong>${esc(currentUser.email||"—")}</strong></div></div><p id="profile-view-error" class="muted" role="alert"></p><button class="btn full profile-edit-button" id="edit-my-profile" type="button">Editar mi perfil</button></div></div>`);
+    const photoInput=document.getElementById("profile-view-photo");
+    photoInput.onchange=async()=>{
+      const file=photoInput.files?.[0];if(!file)return;
+      const error=document.getElementById("profile-view-error"),button=document.querySelector(".profile-overview-photo-button");
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){error.textContent="La foto debe ser JPG, PNG o WebP y pesar como máximo 2 MB.";photoInput.value="";return}
+      button.textContent="Subiendo foto…";button.classList.add("is-loading");
+      try{
+        const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+        const avatarPath=currentUser.id+"/avatar."+extension;
+        const {error:uploadError}=await db.storage.from("profile-avatars").upload(avatarPath,file,{upsert:true,contentType:file.type,cacheControl:"3600"});
         if(uploadError)throw uploadError;
-      }
-      const avatarUpdatedAt=avatarFile?new Date().toISOString():null;
-      const attributes={data:{...meta,first_name:first,last_name:last,full_name:first+" "+last,...(avatarFile?{avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}:{})}};
-      if(password)attributes.password=password;
-      const {data,error:err}=await db.auth.updateUser(attributes);
-      if(err)throw err;
-      currentUser=data.user||currentUser;
-      if(avatarFile){const {error:profileAvatarError}=await db.from("profiles").update({avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}).eq("id",currentUser.id);if(profileAvatarError)throw profileAvatarError;if(currentProfile)currentProfile={...currentProfile,avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt};}
-      closeModal();renderShell();toast("Perfil actualizado correctamente.");
-    }catch(err){error.textContent=err.message||"No se pudieron guardar los cambios.";button.disabled=false;button.textContent="Guardar cambios"}
+        const avatarUpdatedAt=new Date().toISOString();
+        const {data,error:updateError}=await db.auth.updateUser({data:{...meta,avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}});
+        if(updateError)throw updateError;
+        currentUser=data.user||currentUser;
+        const {error:profileError}=await db.from("profiles").update({avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}).eq("id",currentUser.id);
+        if(profileError)throw profileError;
+        if(currentProfile)currentProfile={...currentProfile,avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt};
+        Object.assign(meta,{avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt});
+        renderView();toast("Foto de perfil actualizada.");
+      }catch(err){error.textContent=err.message||"No se pudo actualizar la foto.";button.textContent="Reintentar";button.classList.remove("is-loading")}
+    };
+    document.getElementById("edit-my-profile").onclick=renderEditor;
   };
+  const renderEditor=()=>{
+    showModal(`<div class="modal-box"><span class="eyebrow">Tu cuenta</span><h2>Editar mi perfil</h2><p class="muted">Actualizá tus datos personales. El correo electrónico no se puede modificar.</p><form id="profile-form"><div class="profile-photo-editor"><div class="avatar profile-photo-preview">${avatarMarkup(displayName())}</div><div class="field"><strong class="profile-photo-label">Foto de perfil</strong><input id="profile-photo" class="profile-photo-input" name="avatar" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Seleccionar nueva foto de perfil"><button class="btn secondary profile-photo-button" id="change-profile-photo" type="button">${meta.avatar_path?"Cambiar foto":"Elegir foto"}</button><small class="muted">JPG, PNG o WebP. Máximo 2 MB.</small></div></div><div class="field"><label for="profile-email">Correo electrónico</label><input id="profile-email" type="email" value="${esc(currentUser.email||"")}" disabled></div><div class="field"><label for="profile-first-name">Nombre</label><input id="profile-first-name" name="first_name" type="text" maxlength="60" autocomplete="given-name" value="${esc(firstName)}" required></div><div class="field"><label for="profile-last-name">Apellido</label><input id="profile-last-name" name="last_name" type="text" maxlength="60" autocomplete="family-name" value="${esc(lastName)}" required></div><div class="field"><label for="profile-current-password">Contraseña actual</label><input id="profile-current-password" name="current_password" type="password" autocomplete="current-password" placeholder="Necesaria solo si cambiás la contraseña"></div><div class="field"><label for="profile-password">Nueva contraseña (opcional)</label><input id="profile-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Dejar en blanco para no cambiarla"></div><div class="field"><label for="profile-password-confirm">Confirmar nueva contraseña</label><input id="profile-password-confirm" name="password_confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Repetí la nueva contraseña"></div><p id="profile-error" class="muted" role="alert"></p><div class="modal-actions"><button type="button" class="btn ghost" id="cancel-profile">Volver</button><button type="submit" class="btn" id="save-profile">Guardar cambios</button></div></form></div>`);
+    const form=document.getElementById("profile-form");
+    const photoInput=document.getElementById("profile-photo");
+    document.getElementById("change-profile-photo").onclick=()=>photoInput.click();
+    photoInput.onchange=()=>{const file=photoInput.files?.[0];if(!file)return;const preview=document.querySelector(".profile-photo-preview");if(preview){let img=preview.querySelector("img");if(!img){img=document.createElement("img");img.className="avatar-photo";preview.prepend(img)}img.src=URL.createObjectURL(file);const initialsEl=preview.querySelector(".avatar-initials");if(initialsEl)initialsEl.hidden=true}};
+    document.getElementById("cancel-profile").onclick=renderView;
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      const first=form.elements.first_name.value.trim(),last=form.elements.last_name.value.trim();
+      const password=form.elements.password.value,passwordConfirm=form.elements.password_confirm.value,currentPassword=form.elements.current_password.value;
+      const error=document.getElementById("profile-error"),button=document.getElementById("save-profile");
+      error.textContent="";
+      if(!first||!last){error.textContent="Ingresá tu nombre y apellido.";return}
+      if(password!==passwordConfirm){error.textContent="Las contraseñas no coinciden.";return}
+      if(password&&password.length<6){error.textContent="La contraseña debe tener al menos 6 caracteres.";return}
+      if(password&&!currentPassword){error.textContent="Ingresá tu contraseña actual para poder cambiarla.";return}
+      const avatarFile=photoInput.files?.[0]||null;
+      if(avatarFile&&(!["image/jpeg","image/png","image/webp"].includes(avatarFile.type)||avatarFile.size>2*1024*1024)){error.textContent="La foto debe ser JPG, PNG o WebP y pesar como máximo 2 MB.";return}
+      button.disabled=true;button.textContent="Guardando…";
+      try{
+        if(password){const {error:reauthError}=await db.auth.signInWithPassword({email:currentUser.email,password:currentPassword});if(reauthError)throw new Error("La contraseña actual no es correcta.")}
+        let avatarPath=meta.avatar_path||null;
+        if(avatarFile){
+          const extension=avatarFile.type==="image/png"?"png":avatarFile.type==="image/webp"?"webp":"jpg";
+          avatarPath=currentUser.id+"/avatar."+extension;
+          const {error:uploadError}=await db.storage.from("profile-avatars").upload(avatarPath,avatarFile,{upsert:true,contentType:avatarFile.type,cacheControl:"3600"});
+          if(uploadError)throw uploadError;
+        }
+        const avatarUpdatedAt=avatarFile?new Date().toISOString():null;
+        const attributes={data:{...meta,first_name:first,last_name:last,full_name:first+" "+last,...(avatarFile?{avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}:{})}};
+        if(password)attributes.password=password;
+        const {data,error:err}=await db.auth.updateUser(attributes);
+        if(err)throw err;
+        currentUser=data.user||currentUser;
+        if(avatarFile){const {error:profileAvatarError}=await db.from("profiles").update({avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}).eq("id",currentUser.id);if(profileAvatarError)throw profileAvatarError;if(currentProfile)currentProfile={...currentProfile,avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt};}
+        closeModal();renderShell();toast("Perfil actualizado correctamente.");
+      }catch(err){error.textContent=err.message||"No se pudieron guardar los cambios.";button.disabled=false;button.textContent="Guardar cambios"}
+    };
+  };
+  renderView();
 }
 function adminViewUserDialog(user){
   if(!isAdmin||!user)return;
