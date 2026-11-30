@@ -480,4 +480,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .profile-photo-editor{display:flex;align-items:center;gap:16px;margin:16px 0 20px}
 .profile-photo-preview{width:76px;height:76px;font-size:22px;flex:none}
 .profile-photo-editor .field{flex:1;min-width:0;margin:0}
-.profile-photo-editor input[type=file]{font-size:13px;max-width:100%}
+.profile-photo-label{display:block;margin-bottom:8px;font-size:14px}
+.profile-photo-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.profile-photo-button{display:inline-flex;align-items:center;justify-content:center;margin-bottom:7px}
+.profile-photo-input:focus-visible+.profile-photo-button{outline:2px solid var(--accent);outline-offset:3px}
