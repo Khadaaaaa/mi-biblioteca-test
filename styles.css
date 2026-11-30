@@ -610,3 +610,12 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .calendar-day-event-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .calendar-day-add-event{font-size:11px!important;padding:7px 11px!important;min-height:30px}
 @media(max-width:600px){.calendar-day-event-actions{width:100%;justify-content:space-between}.calendar-day-add-event{margin-left:auto}}
+
+
+/* Botones secundarios destacados del calendario */
+.calendar-header-actions #new-calendar-period,
+#new-calendar-period-secondary,
+.calendar-day-add-event{background:color-mix(in srgb,var(--accent) 13%,var(--surface))!important;color:var(--accent-dark)!important;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line))!important;box-shadow:0 2px 7px color-mix(in srgb,var(--accent) 9%,transparent);}
+.calendar-header-actions #new-calendar-period:hover,
+#new-calendar-period-secondary:hover,
+.calendar-day-add-event:hover{background:color-mix(in srgb,var(--accent) 21%,var(--surface))!important;border-color:color-mix(in srgb,var(--accent) 52%,var(--line))!important;box-shadow:0 4px 11px color-mix(in srgb,var(--accent) 14%,transparent);}
