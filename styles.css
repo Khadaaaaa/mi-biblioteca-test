@@ -586,8 +586,12 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .calendar-period-search{width:100%;margin:4px 0 12px}
 
 /* Colores de períodos académicos */
-.calendar-main-card .calendar-day.has-period:not(.is-selected){background:var(--period-day-color);box-shadow:inset 0 -3px 0 var(--period-edge-color)}
-.calendar-main-card .calendar-day.has-period:not(.is-selected):hover{filter:saturate(1.08);outline:1px solid var(--period-edge-color)}
+.calendar-main-card .calendar-day.has-period{background:var(--surface-2);box-shadow:none}
+.calendar-main-card .calendar-day.has-period::after{content:"";position:absolute;left:22%;right:22%;bottom:5px;height:4px;border-radius:5px;background:var(--period-edge-color)}
+.calendar-main-card .calendar-day.has-period:hover{outline:1px solid var(--period-edge-color)}
+.calendar-main-card .calendar-day.is-selected.has-period::after{background:#fff;opacity:.9}
+.calendar-selection-period-label{margin-left:8px}
+.calendar-selection-period{font-weight:700;color:var(--accent-dark)!important}
 .calendar-day-indicators{display:flex;gap:3px;align-items:center;justify-content:center;min-height:5px}
 .calendar-day-indicators i{display:block;width:5px;height:5px;border-radius:50%;background:var(--period-dot-color)}
 .calendar-main-card .calendar-day.is-selected .calendar-day-indicators i{outline:1px solid rgba(255,255,255,.8)}
