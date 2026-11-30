@@ -271,19 +271,19 @@ async function adminSubjectAccessDialog(user){
     };
     const roots=liveSubjects.filter(s=>!s.parent_id).sort((a,b)=>a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
     list.innerHTML=roots.length?roots.map(renderFolder).join(""):'<p class="muted">Todavía no hay carpetas creadas.</p>';
-    list.querySelectorAll('input[data-access-type]').forEach(input=>{
-      input.indeterminate=input.dataset.mixed==="true";
-      input.onchange=()=>{
-        explicit.set(key(input.dataset.accessType,input.dataset.accessId),input.checked?"allow":"deny");
-        const scroll=list.scrollTop;
-        list.innerHTML=roots.map(renderFolder).join("");
-        list.scrollTop=scroll;
-        list.querySelectorAll('input[data-access-type]').forEach(control=>{
-          control.indeterminate=control.dataset.mixed==="true";
-          control.onchange=input.onchange;
-        });
-      };
-    });
+    const bindTreeInputs=()=>{
+      list.querySelectorAll('input[data-access-type]').forEach(control=>{
+        control.indeterminate=control.dataset.mixed==="true";
+        control.onchange=()=>{
+          explicit.set(key(control.dataset.accessType,control.dataset.accessId),control.checked?"allow":"deny");
+          const scroll=list.scrollTop;
+          list.innerHTML=roots.map(renderFolder).join("");
+          list.scrollTop=scroll;
+          bindTreeInputs();
+        };
+      });
+    };
+    bindTreeInputs();
     save.onclick=async()=>{
       save.disabled=true;save.textContent="Guardando…";errorBox.textContent="";
       try{
