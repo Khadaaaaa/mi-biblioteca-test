@@ -619,3 +619,11 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .calendar-header-actions #new-calendar-period:hover,
 #new-calendar-period-secondary:hover,
 .calendar-day-add-event:hover{background:color-mix(in srgb,var(--accent) 21%,var(--surface))!important;border-color:color-mix(in srgb,var(--accent) 52%,var(--line))!important;box-shadow:0 4px 11px color-mix(in srgb,var(--accent) 14%,transparent);}
+
+
+/* Convención visual de botones: acciones secundarias destacadas y cierre de sesión */
+.btn.accent-soft{background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--accent-dark);border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));box-shadow:0 2px 7px color-mix(in srgb,var(--accent) 9%,transparent)}
+.btn.accent-soft:hover{background:color-mix(in srgb,var(--accent) 21%,var(--surface));border-color:color-mix(in srgb,var(--accent) 52%,var(--line));box-shadow:0 4px 11px color-mix(in srgb,var(--accent) 14%,transparent)}
+.btn.logout-button{background:color-mix(in srgb,#c75b69 10%,var(--surface));color:color-mix(in srgb,#a83f50,var(--text) 12%);border:1px solid color-mix(in srgb,#c75b69 35%,var(--line))}
+.btn.logout-button:hover{background:color-mix(in srgb,#c75b69 19%,var(--surface));border-color:color-mix(in srgb,#c75b69 55%,var(--line))}
+@media(prefers-color-scheme:dark){.btn.logout-button{color:#f0aab4}}
