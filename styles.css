@@ -596,3 +596,9 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .calendar-period-card{position:relative;padding-left:13px}
 .calendar-period-color-swatch{width:9px;align-self:stretch;min-height:38px;border-radius:8px;background:var(--period-card-color);border:1px solid color-mix(in srgb,var(--period-card-color) 65%,var(--line))}
 .calendar-period-card>div:first-child{flex:1}
+
+
+/* Acción contextual para agregar un evento al día seleccionado */
+.calendar-day-event-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.calendar-day-add-event{font-size:11px!important;padding:7px 11px!important;min-height:30px}
+@media(max-width:600px){.calendar-day-event-actions{width:100%;justify-content:space-between}.calendar-day-add-event{margin-left:auto}}
