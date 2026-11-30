@@ -31,7 +31,7 @@ function calendarEventMatchesFilters(event){
   if(calendarStatusFilter==="pending"&&event.ends_on<today)return false;
   if(calendarStatusFilter==="past"&&event.ends_on>=today)return false;
   if(calendarScopeFilter!=="all"&&event.scope!==calendarScopeFilter)return false;
-  if(calendarPeriodFilter){const period=calendarPeriods.find(p=>p.id===calendarPeriodFilter);if(!period||event.ends_on<period.starts_on||event.starts_on>period.ends_on)return false}
+  if(calendarPeriodFilter){const period=calendarPeriods.find(p=>p.id===calendarPeriodFilter);if(!period||event.starts_on<period.starts_on||event.ends_on>period.ends_on)return false}
   if(q&&!([event.title,event.description,event.category].join(" ").toLocaleLowerCase("es").includes(q)))return false;
   return true;
 }
