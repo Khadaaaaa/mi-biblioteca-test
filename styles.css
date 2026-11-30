@@ -641,3 +641,20 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .profile-integration-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .profile-integration-info strong{font-size:13px}.profile-integration-info p{margin:4px 0 0;font-size:12px}.profile-integration-actions{display:flex;gap:8px;flex-wrap:wrap}.profile-integration-actions [hidden]{display:none!important}
 @media(max-width:520px){.profile-integration-card{align-items:flex-start;flex-direction:column}.profile-integration-actions{width:100%}.profile-integration-actions .btn{flex:1}}
+
+/* Árbol jerárquico de permisos por carpeta y archivo */
+.access-tree-modal{width:min(760px,94vw)}
+.admin-access-tree{max-height:min(52vh,520px);overflow:auto;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.access-tree-folder{margin:3px 0 3px 10px}
+.access-tree-folder>summary{list-style:none;cursor:pointer}
+.access-tree-folder>summary::-webkit-details-marker{display:none}
+.access-tree-folder>summary:before{content:"›";display:inline-block;width:16px;color:var(--muted);font-size:18px;vertical-align:middle;transition:transform .15s}
+.access-tree-folder[open]>summary:before{transform:rotate(90deg)}
+.access-tree-row{display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:3px 8px;border-radius:8px;cursor:pointer}
+.access-tree-row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.access-tree-row input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
+.access-tree-folder-name{font-weight:600}
+.access-tree-file-name{font-size:13px}
+.access-tree-children{margin-left:15px;padding-left:12px;border-left:1px solid var(--line)}
+.access-tree-file{display:flex;margin-left:10px}
+#shared-files-section[hidden]{display:none!important}
