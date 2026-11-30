@@ -627,3 +627,9 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .btn.logout-button{background:color-mix(in srgb,#c75b69 10%,var(--surface));color:color-mix(in srgb,#a83f50,var(--text) 12%);border:1px solid color-mix(in srgb,#c75b69 35%,var(--line))}
 .btn.logout-button:hover{background:color-mix(in srgb,#c75b69 19%,var(--surface));border-color:color-mix(in srgb,#c75b69 55%,var(--line))}
 @media(prefers-color-scheme:dark){.btn.logout-button{color:#f0aab4}}
+
+
+/* Integración individual con Google Calendar */
+.google-calendar-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.google-calendar-copy{min-width:0}.google-calendar-copy strong{display:block;font-size:14px}.google-calendar-copy p{margin:5px 0 0;font-size:12px}.google-calendar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.google-calendar-actions [hidden]{display:none!important}
+@media(max-width:600px){.google-calendar-panel{align-items:flex-start;flex-direction:column}.google-calendar-actions{width:100%}.google-calendar-actions .btn{flex:1}}
