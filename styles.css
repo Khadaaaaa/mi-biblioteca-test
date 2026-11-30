@@ -494,3 +494,21 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
   .admin-user-name-cell{justify-content:flex-end;max-width:62%;margin-left:auto}
   .admin-user-avatar{width:34px;height:34px;min-width:34px}
 }
+
+
+/* Vista de consulta de Mi perfil */
+.profile-view-box{max-width:520px}
+.profile-overview{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8px}
+.profile-overview-avatar{width:116px;height:116px;border-radius:50%;font-size:34px;margin:8px 0 14px;box-shadow:0 5px 20px color-mix(in srgb,var(--accent) 16%,transparent)}
+.profile-overview-photo-button{margin-top:2px;min-width:180px}
+.profile-photo-note{font-size:11px;margin:8px 0 18px}
+.profile-overview-details{width:100%;display:grid;gap:0;margin:2px 0 12px;text-align:left;border-top:1px solid var(--line)}
+.profile-overview-item{display:flex;flex-direction:column;gap:5px;padding:13px 4px;border-bottom:1px solid var(--line);min-width:0}
+.profile-overview-item span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.045em}
+.profile-overview-item strong{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.profile-edit-button{margin-top:10px}
+.profile-overview-photo-button.is-loading{opacity:.7;pointer-events:none}
+@media(max-width:760px){
+  .profile-overview-avatar{width:104px;height:104px}
+  .profile-overview-item{padding:12px 2px}
+}
