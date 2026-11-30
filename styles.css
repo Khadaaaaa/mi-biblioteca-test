@@ -515,6 +515,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 
 
 /* Calendario personal: mini vista lateral y calendario mensual */
+.sidebar-admin-nav{display:grid;gap:7px}
 .sidebar-calendar{padding:13px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);display:grid;gap:9px;min-width:0}
 .sidebar-calendar-head,.calendar-main-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sidebar-calendar-head strong{font-size:13px;font-weight:750}
