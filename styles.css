@@ -477,12 +477,12 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .avatar-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .avatar-initials{position:relative;z-index:1}
 .avatar-photo~.avatar-initials{opacity:0}
-.profile-photo-editor{display:flex;align-items:center;gap:16px;margin:16px 0 20px}
-.profile-photo-preview{width:76px;height:76px;font-size:22px;flex:none}
-.profile-photo-editor .field{flex:1;min-width:0;margin:0}
-.profile-photo-label{display:block;margin-bottom:8px;font-size:14px}
+.profile-photo-editor{display:flex;justify-content:center;margin:16px 0 20px}
+.profile-photo-editor .field{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;margin:0;text-align:center}
+.profile-photo-label{display:block;margin-bottom:10px;font-size:14px}
+.profile-photo-preview{width:96px;height:96px;font-size:28px;flex:none;margin-bottom:12px}
 .profile-photo-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
-.profile-photo-button{display:inline-flex;align-items:center;justify-content:center;margin-bottom:7px}
+.profile-photo-button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;padding:9px 18px;margin-bottom:7px}
 .profile-photo-input:focus-visible+.profile-photo-button{outline:2px solid var(--accent);outline-offset:3px}
 
 
