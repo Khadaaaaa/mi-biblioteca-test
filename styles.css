@@ -472,3 +472,12 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .page-brand .home-hint{position:absolute;left:calc(100% + 5px);top:50%;z-index:8;transform:translate(-4px,-50%);padding:5px 9px;border-radius:8px;background:var(--text);color:var(--surface);font-size:10px;font-weight:700;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
 .page-brand:hover .home-hint,.page-brand:focus-visible .home-hint{opacity:1;transform:translate(0,-50%)}
 @media(max-width:760px){.page-brand .home-hint{left:50%;top:calc(100% + 6px);transform:translate(-50%,-3px)}.page-brand:hover .home-hint,.page-brand:focus-visible .home-hint{transform:translate(-50%,0)}}
+
+.avatar{position:relative;overflow:hidden;flex:none}
+.avatar-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.avatar-initials{position:relative;z-index:1}
+.avatar-photo~.avatar-initials{opacity:0}
+.profile-photo-editor{display:flex;align-items:center;gap:16px;margin:16px 0 20px}
+.profile-photo-preview{width:76px;height:76px;font-size:22px;flex:none}
+.profile-photo-editor .field{flex:1;min-width:0;margin:0}
+.profile-photo-editor input[type=file]{font-size:13px;max-width:100%}
