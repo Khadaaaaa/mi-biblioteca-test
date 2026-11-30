@@ -97,30 +97,7 @@ function profileDialog(){
   const lastName=meta.last_name||"";
   const fullName=[firstName,lastName].filter(Boolean).join(" ").trim()||"Usuario";
   const renderView=()=>{
-    const avatarUrl=meta.avatar_path?db.storage.from("profile-avatars").getPublicUrl(meta.avatar_path).data.publicUrl+"?v="+encodeURIComponent(meta.avatar_updated_at||"1"):"";
-    showModal(`<div class="modal-box profile-view-box"><span class="eyebrow">Tu cuenta</span><h2>Mi perfil</h2><div class="profile-overview"><div class="avatar profile-overview-avatar">${avatarMarkup(fullName)}</div><label class="btn secondary profile-overview-photo-button" for="profile-view-photo">${meta.avatar_path?"Cambiar foto de perfil":"Agregar foto de perfil"}</label><input id="profile-view-photo" class="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Seleccionar nueva foto de perfil"><p class="muted profile-photo-note">JPG, PNG o WebP. Máximo 2 MB.</p><div class="profile-overview-details"><div class="profile-overview-item"><span>Nombre</span><strong>${esc(firstName||"—")}</strong></div><div class="profile-overview-item"><span>Apellido</span><strong>${esc(lastName||"—")}</strong></div><div class="profile-overview-item"><span>Correo electrónico</span><strong>${esc(currentUser.email||"—")}</strong></div></div><p id="profile-view-error" class="muted" role="alert"></p><button class="btn full profile-edit-button" id="edit-my-profile" type="button">Editar mi perfil</button></div></div>`);
-    const photoInput=document.getElementById("profile-view-photo");
-    photoInput.onchange=async()=>{
-      const file=photoInput.files?.[0];if(!file)return;
-      const error=document.getElementById("profile-view-error"),button=document.querySelector(".profile-overview-photo-button");
-      if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){error.textContent="La foto debe ser JPG, PNG o WebP y pesar como máximo 2 MB.";photoInput.value="";return}
-      button.textContent="Subiendo foto…";button.classList.add("is-loading");
-      try{
-        const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-        const avatarPath=currentUser.id+"/avatar."+extension;
-        const {error:uploadError}=await db.storage.from("profile-avatars").upload(avatarPath,file,{upsert:true,contentType:file.type,cacheControl:"3600"});
-        if(uploadError)throw uploadError;
-        const avatarUpdatedAt=new Date().toISOString();
-        const {data,error:updateError}=await db.auth.updateUser({data:{...meta,avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}});
-        if(updateError)throw updateError;
-        currentUser=data.user||currentUser;
-        const {error:profileError}=await db.from("profiles").update({avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt}).eq("id",currentUser.id);
-        if(profileError)throw profileError;
-        if(currentProfile)currentProfile={...currentProfile,avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt};
-        Object.assign(meta,{avatar_path:avatarPath,avatar_updated_at:avatarUpdatedAt});
-        renderView();toast("Foto de perfil actualizada.");
-      }catch(err){error.textContent=err.message||"No se pudo actualizar la foto.";button.textContent="Reintentar";button.classList.remove("is-loading")}
-    };
+    showModal(`<div class="modal-box profile-view-box"><span class="eyebrow">Tu cuenta</span><h2>Mi perfil</h2><div class="profile-overview"><div class="avatar profile-overview-avatar">${avatarMarkup(fullName)}</div><div class="profile-overview-details"><div class="profile-overview-item"><span>Nombre</span><strong>${esc(firstName||"—")}</strong></div><div class="profile-overview-item"><span>Apellido</span><strong>${esc(lastName||"—")}</strong></div><div class="profile-overview-item"><span>Correo electrónico</span><strong>${esc(currentUser.email||"—")}</strong></div></div><button class="btn full profile-edit-button" id="edit-my-profile" type="button">Editar mi perfil</button></div></div>`);
     document.getElementById("edit-my-profile").onclick=renderEditor;
   };
   const renderEditor=()=>{
