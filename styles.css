@@ -633,3 +633,11 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .google-calendar-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
 .google-calendar-copy{min-width:0}.google-calendar-copy strong{display:block;font-size:14px}.google-calendar-copy p{margin:5px 0 0;font-size:12px}.google-calendar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.google-calendar-actions [hidden]{display:none!important}
 @media(max-width:600px){.google-calendar-panel{align-items:flex-start;flex-direction:column}.google-calendar-actions{width:100%}.google-calendar-actions .btn{flex:1}}
+
+
+/* Integraciones dentro de Mi perfil */
+.profile-integrations{margin:22px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+.profile-integrations-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}.profile-integrations-heading strong{font-size:14px}.profile-integrations-heading span{font-size:12px;color:var(--muted)}
+.profile-integration-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.profile-integration-info strong{font-size:13px}.profile-integration-info p{margin:4px 0 0;font-size:12px}.profile-integration-actions{display:flex;gap:8px;flex-wrap:wrap}.profile-integration-actions [hidden]{display:none!important}
+@media(max-width:520px){.profile-integration-card{align-items:flex-start;flex-direction:column}.profile-integration-actions{width:100%}.profile-integration-actions .btn{flex:1}}
