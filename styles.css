@@ -484,3 +484,13 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .profile-photo-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
 .profile-photo-button{display:inline-flex;align-items:center;justify-content:center;margin-bottom:7px}
 .profile-photo-input:focus-visible+.profile-photo-button{outline:2px solid var(--accent);outline-offset:3px}
+
+
+/* Fotos de perfil en la administración de usuarios (TEST) */
+.admin-user-name-cell{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.admin-user-avatar{width:36px;height:36px;min-width:36px;border-radius:50%;font-size:12px}
+.admin-user-name{min-width:0;overflow-wrap:anywhere;font-weight:650}
+@media(max-width:760px){
+  .admin-user-name-cell{justify-content:flex-end;max-width:62%;margin-left:auto}
+  .admin-user-avatar{width:34px;height:34px;min-width:34px}
+}
