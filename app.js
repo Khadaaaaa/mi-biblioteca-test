@@ -273,7 +273,7 @@ function renderShell(){
   const globalSearch=document.getElementById("global-search");if(globalSearch)globalSearch.addEventListener("input",e=>{searchTerm=e.target.value;renderContent()});
   const trashToggle=document.getElementById("trash-toggle");if(trashToggle)trashToggle.onclick=()=>{showTrash=!showTrash;activeSubject=null;renderShell()};
   const emptyTrash=document.getElementById("empty-trash");if(emptyTrash)emptyTrash.onclick=emptyTrashPermanently;
-  if(currentSection==="notes"||currentSection==="admin"){}
+  if(currentSection==="notes"||currentSection==="admin"||currentSection==="calendar"){}
   else if(showTrash){document.getElementById("back-home").onclick=()=>{showTrash=false;chooseHomeGreeting();renderShell()};}
   else if(homeView){
     const uploadHome=document.getElementById("upload-file");if(uploadHome)uploadHome.onclick=uploadButton;
@@ -294,6 +294,7 @@ function equalizeSummaryCards(){
 }
 window.addEventListener("resize",()=>requestAnimationFrame(equalizeSummaryCards));
 function renderContent(){
+  if(currentSection==="calendar")return;
   if(currentSection==="notes"){renderAcademicRecords();return;}
   const subjectBox=document.getElementById("subject-list"),subfolderBox=document.getElementById("subfolder-list"),q=searchTerm.toLocaleLowerCase("es");
   if(showTrash){const box=document.getElementById("trash-list");if(box){const trashedFolders=subjects.filter(x=>x.deleted_at&&(!x.parent_id||!subjects.find(p=>p.id===x.parent_id)?.deleted_at)&&x.name.toLocaleLowerCase("es").includes(q));const trashedFolderIds=new Set(subjects.filter(x=>x.deleted_at).map(x=>x.id));const trashed=summaries.filter(x=>x.deleted_at&&!trashedFolderIds.has(x.subject_id)).filter(x=>!q||x.title.toLocaleLowerCase("es").includes(q));const folderCards=trashedFolders.map(x=>`<article class="summary-card"><div class="summary-copy"><h3>📁 ${esc(x.name)}</h3><p>Carpeta completa · Eliminada ${dateLabel(x.deleted_at)}</p></div><div class="summary-actions"><button class="btn secondary" data-restore-folder="${x.id}">Restaurar carpeta</button><button class="btn danger" data-permanent-folder="${x.id}">Eliminar definitivamente</button></div></article>`);const summaryCards=trashed.map(x=>`<article class="summary-card" style="--summary-color:${esc(x.color||colors[0])}"><div class="summary-copy"><h3>${esc(x.title)}</h3><p>${esc(subjects.find(y=>y.id===x.subject_id)?.name||"Materia")} · Eliminado ${dateLabel(x.deleted_at)}</p></div><div class="summary-actions"><button class="btn secondary" data-restore="${x.id}">Restaurar</button><button class="btn danger" data-permanent-delete="${x.id}">Eliminar definitivamente</button></div></article>`);box.innerHTML=[...folderCards,...summaryCards].join("")||'<div class="empty-state">La papelera está vacía.</div>';box.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>restoreSummary(b.dataset.restore));box.querySelectorAll("[data-permanent-delete]").forEach(b=>b.onclick=()=>permanentlyDeleteSummary(b.dataset.permanentDelete));box.querySelectorAll("[data-restore-folder]").forEach(b=>b.onclick=()=>restoreSubjectTree(b.dataset.restoreFolder));box.querySelectorAll("[data-permanent-folder]").forEach(b=>b.onclick=()=>permanentlyDeleteSubjectTree(b.dataset.permanentFolder))}return;}
