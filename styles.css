@@ -859,3 +859,17 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .side-nav nav .nav-item.active{background:var(--surface-2);color:var(--accent-dark)}
  .side-nav nav .nav-trash-item{margin-top:3px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding-top:12px}
 }
+
+
+/* Indicador desplegable del menú móvil, alineado con la identidad visual */
+.mobile-nav-toggle{border-color:var(--line);box-shadow:0 2px 7px rgba(30,24,48,.04)}
+.mobile-nav-chevron{
+  width:28px;height:28px;flex:0 0 28px;
+  display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));
+  border-radius:9px;
+  background:color-mix(in srgb,var(--accent) 10%,var(--surface));
+  color:var(--accent-dark);
+}
+.mobile-nav-chevron svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.mobile-nav-open .mobile-nav-chevron svg{transform:rotate(180deg)}
