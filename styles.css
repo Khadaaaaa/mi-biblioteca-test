@@ -730,3 +730,21 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .library-tools{max-width:980px}
  .library-tools .search-wrap{flex:1 1 360px}
 }
+
+
+/* Herramientas debajo del saludo: búsqueda y acciones en filas separadas */
+.library-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 26px;max-width:980px}
+.library-search-row{display:flex;align-items:center;gap:9px;min-width:0}
+.library-search-row .search-wrap{flex:1;min-width:0}
+.library-action-row{display:flex;gap:10px;width:100%}
+.library-action-row>.btn{flex:1 1 50%;width:50%;justify-content:center;min-height:42px}
+.library-action-row .trash-compact{font-size:13px;padding:10px 12px}
+@media(max-width:760px){
+ .library-tools{margin:0 0 24px;gap:9px}
+ .library-search-row{gap:8px}
+ .library-search-row .search-input{padding:11px 12px 11px 40px}
+ .library-filter-menu>summary{padding:10px 13px}
+ .library-action-row{gap:9px}
+ .library-action-row>.btn{flex:1 1 50%;width:50%;min-width:0}
+ .library-action-row .trash-compact{font-size:13px}
+}
