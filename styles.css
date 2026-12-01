@@ -794,3 +794,45 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
     font-size:13px;
   }
 }
+
+
+/* Cabecera del calendario: los botones se mantienen en fila y bajan como grupo */
+.calendar-page>.section-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:22px;
+  row-gap:14px;
+}
+.calendar-page>.section-head>.calendar-header-actions{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  min-width:max-content;
+}
+.calendar-page>.section-head>.calendar-header-actions .btn{
+  width:auto;
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .calendar-page>.section-head{
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+  }
+  .calendar-page>.section-head>.calendar-header-actions{
+    justify-content:flex-start;
+  }
+}
+@media(max-width:420px){
+  .calendar-page>.section-head>.calendar-header-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .calendar-page>.section-head>.calendar-header-actions .btn{
+    width:100%;
+  }
+}
