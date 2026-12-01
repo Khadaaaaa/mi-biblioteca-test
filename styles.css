@@ -748,3 +748,15 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .library-action-row>.btn{flex:1 1 50%;width:50%;min-width:0}
  .library-action-row .trash-compact{font-size:13px}
 }
+
+
+/* El buscador y las acciones ocupan todo el ancho disponible en cada pantalla */
+.library-tools{width:100%;max-width:none;box-sizing:border-box}
+.library-search-row{width:100%;min-width:0}
+.library-search-row .search-wrap{flex:1 1 auto;width:100%;min-width:0}
+.library-search-row .search-input{width:100%;min-width:0;box-sizing:border-box}
+.library-filter-menu{flex:0 0 auto}
+@media(min-width:761px){
+ .library-tools{width:100%;max-width:none}
+ .library-search-row{width:100%}
+}
