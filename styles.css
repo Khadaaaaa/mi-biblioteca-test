@@ -777,3 +777,20 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 @media(prefers-color-scheme:dark){
  .nav-trash-item:hover,.nav-trash-item.active{background:color-mix(in srgb,#c75b69 18%,var(--surface));color:#f0aab4}
 }
+
+
+/* Subir archivo es la acción principal de Inicio */
+.library-action-row>.btn#upload-file{
+  padding:11px 20px;
+  min-height:44px;
+  font-size:14px;
+  font-weight:700;
+  border-radius:12px;
+}
+@media(max-width:760px){
+  .library-action-row>.btn#upload-file{
+    padding:11px 18px;
+    min-height:44px;
+    font-size:13px;
+  }
+}
