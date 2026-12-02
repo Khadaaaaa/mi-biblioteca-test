@@ -889,3 +889,10 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .modal-close-button:hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface));border-color:color-mix(in srgb,var(--accent) 48%,var(--line));transform:scale(1.04)}
 .modal-close-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:520px){.modal-close-button{top:9px;right:9px;width:29px;height:29px}}
+
+
+/* Vista ampliada de fotos de perfil */
+.profile-overview-avatar,.admin-user-avatar{cursor:zoom-in}
+.profile-overview-avatar:focus-visible,.admin-user-avatar:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.avatar-preview-box{width:min(390px,88vw);min-height:0;display:flex;align-items:center;justify-content:center;padding:34px 24px 26px}
+.avatar-preview-box>img{display:block;width:min(280px,68vw);height:min(280px,68vw);max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 8px 28px rgba(20,16,35,.2)}
