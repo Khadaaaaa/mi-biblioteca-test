@@ -1035,3 +1035,33 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .admin-message-meta{display:grid;gap:4px}
  .admin-notification-modal .modal-actions{flex-wrap:wrap}
 }
+
+
+/* Administración: buscador y orden siempre debajo del contador */
+.admin-user-tools-below{width:100%;justify-content:flex-start;align-items:center;margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.admin-user-tools-below .admin-user-search{flex:1 1 280px;min-width:220px;max-width:440px}
+.admin-user-tools-below label{white-space:nowrap}
+.admin-user-tools-below .toolbar-select{min-width:190px}
+@media(max-width:760px){
+ .admin-user-tools-below{display:grid;grid-template-columns:1fr;gap:9px}
+ .admin-user-tools-below .admin-user-search,.admin-user-tools-below .toolbar-select{width:100%;min-width:0;max-width:none}
+}
+/* Centro de notificaciones grupales exclusivo de administración */
+#admin-broadcast-center-panel{margin:8px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.admin-broadcast-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-broadcast-head strong{font-size:14px}
+.admin-broadcast-head p{margin:3px 0 0;font-size:12px}
+.admin-broadcast-history{display:grid;gap:8px;margin-top:12px;max-height:32vh;overflow:auto}
+.admin-broadcast-history-item{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.admin-broadcast-history-item summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.admin-broadcast-history-item summary::-webkit-details-marker{display:none}
+.admin-broadcast-history-item summary span{display:grid;gap:3px;min-width:0}
+.admin-broadcast-history-item summary small,.admin-broadcast-history-item summary time{font-size:11px;color:var(--muted)}
+.admin-broadcast-history-item summary time{white-space:nowrap}
+.admin-broadcast-history-item p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.admin-broadcast-recipients{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media(max-width:560px){
+ .admin-broadcast-head{align-items:stretch;flex-direction:column}
+ .admin-broadcast-head .btn{width:100%}
+ .admin-broadcast-history-item summary{align-items:flex-start;flex-direction:column;gap:4px}
+}
