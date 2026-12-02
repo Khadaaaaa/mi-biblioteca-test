@@ -953,3 +953,6 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 #profile-avatar .avatar-hint{display:block;right:0;top:calc(100% + 7px);z-index:50;opacity:0;visibility:hidden;transform:translateY(-3px)}
 #profile-avatar:hover .avatar-hint,#profile-avatar:focus-visible .avatar-hint{opacity:1;visibility:visible;transform:translateY(0)}
 .topbar,.top-actions{overflow:visible}
+
+/* Favoritos personales de materias y carpetas */
+.subject-favorite-button{position:absolute;top:12px;right:48px;z-index:2;width:34px;height:34px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.9);color:#9b7b35;font-size:20px;cursor:pointer;display:grid;place-items:center}.subject-favorite-button:hover{background:#fff4d6;transform:translateY(-1px)}.admin-activity-section{margin-top:36px}.admin-activity-section .academic-table-wrap{overflow:auto}
