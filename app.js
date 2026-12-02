@@ -73,7 +73,7 @@ function calendarEventDialog(event=null,defaultDate=null){
   document.getElementById("cancel-calendar-event").onclick=closeModal;
   form.onsubmit=async e=>{e.preventDefault();const data={scope:editing?event.scope:form.elements.scope.value,owner_id:(editing?event.scope:form.elements.scope.value)==="global"?null:currentUser.id,title:form.elements.title.value.trim(),category:form.elements.category.value,starts_on:form.elements.starts_on.value,ends_on:form.elements.ends_on.value,all_day:allDay.checked,starts_at:allDay.checked?null:(form.elements.starts_at.value||null),ends_at:allDay.checked?null:(form.elements.ends_at.value||null),description:form.elements.description.value.trim()||null,updated_at:new Date().toISOString()};if(!data.title)return toast("Ingresá un título.");if(data.starts_on<=today)return toast("Los eventos deben comenzar a partir de mañana.");if(data.ends_on<data.starts_on)return toast("La fecha de fin no puede ser anterior al inicio.");if(data.ends_on>maxDate)return toast("La fecha supera el límite de planificación: "+calendarFormatDate(maxDate)+".");if(!data.all_day&&data.starts_on===data.ends_on&&data.starts_at&&data.ends_at&&data.ends_at<=data.starts_at)return toast("La hora de fin debe ser posterior a la de inicio.");const button=form.querySelector('button[type="submit"]');button.disabled=true;const result=editing?await db.from("calendar_events").update(data).eq("id",event.id):await db.from("calendar_events").insert({...data,created_by:currentUser.id}).select("id").single();if(result.error){button.disabled=false;return toast(result.error.message)}const savedEventId=editing?event.id:result.data?.id;if(data.scope==="personal"&&savedEventId)await syncGoogleCalendarEvent(savedEventId,"upsert");closeModal();toast(editing?"Evento actualizado":"Evento creado");await refresh()};
 }
-async function syncGoogleCalendarEvent(eventId,action="upsert"){
+async function syncGoogleCalendarEvent(eventId,action="upsert",silent=false){
   try{
     const {data,error}=await db.functions.invoke("google-calendar-sync",{body:{event_id:eventId,action}});
     if(error)throw error;
@@ -81,9 +81,17 @@ async function syncGoogleCalendarEvent(eventId,action="upsert"){
     return data||{synced:false};
   }catch(error){
     console.error("Google Calendar sync:",error);
-    toast("El evento se guardó en Mi Biblioteca, pero no se pudo sincronizar con Google Calendar.");
+    if(!silent)toast("El evento se guardó en Mi Biblioteca, pero no se pudo sincronizar con Google Calendar.");
     return {synced:false,error:error.message||"Error de sincronización"};
   }
+}
+async function syncAllPersonalCalendarEvents(){
+  if(!currentUser||!googleCalendarStatus.connected)return;
+  const {data,error}=await db.from("calendar_events").select("id").eq("scope","personal").eq("owner_id",currentUser.id);
+  if(error){console.error("No se pudieron cargar los eventos para sincronizar:",error);return}
+  let failures=0;
+  for(const event of data||[]){const result=await syncGoogleCalendarEvent(event.id,"upsert",true);if(result.error)failures++}
+  if(failures)toast("Google Calendar: no se pudieron sincronizar "+failures+" eventos. Revisá tu conexión.");
 }
 async function calendarDeleteEvent(id){const event=calendarEvents.find(e=>e.id===id);if(!event||!await confirmAction("¿Eliminar el evento \""+event.title+"\"?",{title:"Eliminar evento",confirmText:"Eliminar",danger:true}))return;if(event.scope==="personal"){const sync=await syncGoogleCalendarEvent(id,"delete");if(sync.error)return}const {error}=await db.from("calendar_events").delete().eq("id",id);if(error)return toast(error.message);toast("Evento eliminado");await refresh()}
 async function calendarCopyGlobalEvent(id){
@@ -654,7 +662,7 @@ function renderAcademicRecords(){
   box.querySelectorAll("[data-delete-record]").forEach(b=>b.onclick=async()=>{const r=academicRecords.find(x=>x.id===b.dataset.deleteRecord);if(!await confirmAction("¿Eliminar "+r.subject+" del registro académico?",{title:"Eliminar materia",confirmText:"Eliminar",danger:true}))return;const {error}=await db.from("academic_records").delete().eq("id",r.id);if(error)return toast(error.message);toast("Materia eliminada");await refresh()});
 }
 let activeAuthUserId=null;
-function enterLibrary(user){if(!user)return;currentUser=user;if(activeAuthUserId===user.id)return;activeAuthUserId=user.id;renderShell();void refresh()}
+function enterLibrary(user){if(!user)return;currentUser=user;if(activeAuthUserId===user.id)return;activeAuthUserId=user.id;renderShell();void refresh().then(async()=>{const status=await loadGoogleCalendarStatus();if(status.connected)await syncAllPersonalCalendarEvents()})}
 async function start(){
   db.auth.onAuthStateChange((event,session)=>{
     if(event==="PASSWORD_RECOVERY"&&session){currentUser=session.user;passwordRecoveryDialog();return}
