@@ -1140,3 +1140,29 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   .admin-row-actions{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}
   .admin-modify-options{left:auto;right:0}
 }
+
+
+/* Acciones de usuarios: los tres botones comparten el estilo de Modificar */
+.admin-row-actions>.admin-icon-action,
+.admin-row-actions>.admin-modify-menu>summary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:36px;
+  padding:8px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface-2);
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.admin-row-actions>.admin-icon-action:hover,
+.admin-row-actions>.admin-modify-menu>summary:hover{
+  background:color-mix(in srgb,var(--accent) 12%,var(--surface-2));
+  color:var(--accent-dark);
+}
+.admin-row-actions>.admin-icon-action .admin-action-icon{display:none}
