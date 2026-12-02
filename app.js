@@ -592,7 +592,7 @@ async function uploadSummaries(files,subjectId,summaryColor){
     const {error:dbErr}=await db.from("summaries").insert({
       subject_id:destination.id,
       uploaded_by:currentUser.id,
-      title:file.name.replace(/\\.(html?|pdf)$/i,""),
+      title:file.name.slice(0,file.name.lastIndexOf(".")),
       storage_path:path,
       color:summaryColor||colors[0]
     });
