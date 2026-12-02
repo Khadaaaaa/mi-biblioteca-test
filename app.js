@@ -133,7 +133,7 @@ async function markNotificationRead(id){
   await refresh();notificationsCenterDialog("all");
 }
 async function markAllNotificationsRead(){
-  const unread=calendarNotifications.filter(n=>!n.read_at).map(n=>n.id);if(!unread.length)return;
+  const unread=calendarNotifications.filter(n=>!n.read_at&&!notificationIsCalendar(n)).map(n=>n.id);if(!unread.length)return;
   const {error}=await db.from("notifications").update({read_at:new Date().toISOString()}).in("id",unread).eq("user_id",currentUser.id);
   if(error)return toast(error.message);
   await refresh();notificationsCenterDialog("all");
@@ -539,7 +539,7 @@ async function loadData(){
   const {data:copyRows,error:copyError}=await db.from("calendar_event_copies").select("id,user_id,global_event_id,personal_event_id,follow_global").eq("user_id",currentUser.id);
   if(copyError)throw copyError;
   calendarEventCopies=copyRows||[];
-  const {data:notificationRows,error:notificationError}=await db.from("notifications").select("id,type,title,message,data,read_at,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
+  const {data:notificationRows,error:notificationError}=await db.from("notifications").select("id,type,title,message,data,read_at,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if(notificationError)throw notificationError;
   calendarNotifications=notificationRows||[];
   academicRecords=ar.data||[];
