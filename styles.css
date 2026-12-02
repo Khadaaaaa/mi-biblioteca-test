@@ -981,3 +981,13 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   .admin-users-table .admin-row-actions{gap:6px}
   .admin-users-table .admin-icon-action{width:38px;height:38px;min-width:38px}
 }
+
+
+/* Iconos SVG reales para acciones móviles de administración */
+.admin-action-icon{display:none;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){
+  .admin-users-table .admin-icon-action{font-size:0}
+  .admin-users-table .admin-icon-action::before{content:none!important;display:none!important}
+  .admin-users-table .admin-icon-action .admin-action-icon{display:block;width:20px;height:20px}
+  .admin-users-table .admin-icon-action span{display:none}
+}
