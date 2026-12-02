@@ -1065,3 +1065,24 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .admin-broadcast-head .btn{width:100%}
  .admin-broadcast-history-item summary{align-items:flex-start;flex-direction:column;gap:4px}
 }
+
+
+/* Administración: las tablas deben desplazarse dentro de su propio contenedor,
+   sin aumentar el ancho del contenido principal ni invadir el menú lateral. */
+.app-layout>.app-shell,
+.app-layout>.app-shell>.notes-page,
+.app-layout>.app-shell>.notes-page>.admin-activity-section,
+.admin-users-table-wrap,
+.admin-activity-section .academic-table-wrap{
+  min-width:0;
+  max-width:100%;
+}
+.admin-users-table-wrap,
+.admin-activity-section .academic-table-wrap{
+  display:block;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
