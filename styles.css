@@ -873,3 +873,19 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 }
 .mobile-nav-chevron svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .mobile-nav-open .mobile-nav-chevron svg{transform:rotate(180deg)}
+
+
+/* Botón de cierre consistente en todas las ventanas modales */
+.modal-box.has-close-button{position:relative;padding-top:clamp(24px,3vw,30px)}
+.modal-close-button{
+ position:absolute;top:12px;right:12px;
+ width:30px;height:30px;display:grid;place-items:center;
+ padding:0;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));
+ border-radius:9px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));
+ color:var(--accent-dark);cursor:pointer;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.modal-close-button svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.modal-close-button:hover{background:color-mix(in srgb,var(--accent) 20%,var(--surface));border-color:color-mix(in srgb,var(--accent) 48%,var(--line));transform:scale(1.04)}
+.modal-close-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){.modal-close-button{top:9px;right:9px;width:29px;height:29px}}
