@@ -1166,3 +1166,21 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   color:var(--accent-dark);
 }
 .admin-row-actions>.admin-icon-action .admin-action-icon{display:none}
+
+
+/* Acciones adicionales dentro del diálogo existente de Modificar usuario */
+.admin-edit-user-actions{
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:10px;
+}
+.admin-edit-user-action-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.admin-edit-user-action-buttons .btn{
+  flex:0 1 auto;
+}
