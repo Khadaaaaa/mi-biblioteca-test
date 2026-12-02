@@ -1089,25 +1089,25 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 
 
 
-/* Panel responsive: recuperar el contenedor centrado y los gutters laterales.
-   El ancho de la navegación acompaña el viewport y el contenido usa el resto. */
+/* Layout de escritorio: la navegación ocupa solo su propio alto y el contenido
+   conserva el mismo gutter para buscadores, tablas y secciones. */
 @media(min-width:761px){
   .app-layout{
     width:100%;
     max-width:1680px;
     margin-inline:auto;
     grid-template-columns:clamp(210px,17vw,250px) minmax(0,1fr);
-    align-items:stretch;
+    align-items:start;
   }
   .app-layout.sidebar-collapsed{
     grid-template-columns:76px minmax(0,1fr);
   }
   .app-layout>.side-nav{
-    position:relative;
-    top:auto;
-    height:auto;
-    min-height:100vh;
-    align-self:stretch;
+    position:sticky;
+    top:0;
+    height:fit-content;
+    min-height:0;
+    align-self:start;
   }
   .app-layout>.app-shell{
     min-width:0;
@@ -1115,12 +1115,10 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
     padding-inline:clamp(20px,3vw,48px);
   }
   .app-layout>.app-shell>.notes-page,
-  .app-layout>.app-shell>.notes-page>.admin-activity-section{
-    min-width:0;
-    width:100%;
-  }
+  .app-layout>.app-shell>.notes-page>.admin-activity-section,
   .admin-users-table-wrap,
   .admin-activity-section .academic-table-wrap{
+    min-width:0;
     width:100%;
     max-width:100%;
     margin-inline:0;
