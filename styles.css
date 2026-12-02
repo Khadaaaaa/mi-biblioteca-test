@@ -907,3 +907,10 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
    font-weight:750;
  }
 }
+
+
+.admin-user-details-header{display:flex;align-items:center;gap:16px;margin:16px 0 20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.admin-user-details-avatar{width:88px;height:88px;flex:0 0 88px;font-size:25px;cursor:zoom-in}
+.admin-user-details-name{display:grid;gap:4px;min-width:0}
+.admin-user-details-name strong{font-size:17px;overflow-wrap:anywhere}
+.admin-user-details-name .muted{font-size:12px;overflow-wrap:anywhere}
