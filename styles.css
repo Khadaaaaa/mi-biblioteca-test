@@ -1103,11 +1103,11 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
     grid-template-columns:76px minmax(0,1fr);
   }
   .app-layout>.side-nav{
-    position:sticky;
-    top:0;
-    height:fit-content;
-    min-height:0;
-    align-self:start;
+    position:relative;
+    top:auto;
+    height:auto;
+    min-height:100vh;
+    align-self:stretch;
   }
   .app-layout>.app-shell{
     min-width:0;
