@@ -1018,3 +1018,20 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   .admin-users-table th,.admin-users-table td{padding:9px 7px!important}
   .admin-users-table .admin-icon-action{width:36px;height:36px;min-width:36px}
 }
+
+
+/* Mensajes directos enviados desde Administración */
+.admin-notification-modal{max-width:680px}
+.admin-notification-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.admin-notification-history-head h3{margin:0;font-size:16px}
+.admin-notification-history{display:grid;gap:10px;max-height:34vh;overflow:auto}
+.admin-message-history-item{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.admin-message-history-item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.admin-message-meta{display:flex;flex-wrap:wrap;gap:5px 14px;color:var(--muted);font-size:11px}
+.admin-notification-modal textarea{resize:vertical;min-height:100px}
+@media(max-width:760px){
+ .admin-notification-modal{max-height:88vh;overflow:auto}
+ .admin-notification-history-head{align-items:flex-start}
+ .admin-message-meta{display:grid;gap:4px}
+ .admin-notification-modal .modal-actions{flex-wrap:wrap}
+}
