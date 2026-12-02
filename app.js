@@ -111,7 +111,7 @@ function notificationIsCalendar(n){return String(n?.type||"").startsWith("calend
 function unreadNotificationsCount(filter="all"){return calendarNotifications.filter(n=>!n.read_at&&(filter==="all"||notificationIsCalendar(n))).length}
 async function adminBroadcastCenterPanel(){
  if(!isAdmin)return;const host=document.getElementById("admin-broadcast-center-panel");if(!host)return;
- host.innerHTML='<div class="admin-broadcast-head"><div><strong>Notificaciones grupales</strong><p class="muted">Mensajes enviados a varios usuarios.</p></div><button type="button" class="btn secondary" id="open-admin-broadcast">Nueva notificación grupal</button></div><div id="admin-broadcast-history" class="admin-broadcast-history"><p class="muted">Cargando historial…</p></div>';
+ host.innerHTML='<div class="admin-broadcast-head"><div><strong>Notificaciones grupales</strong><p class="muted">Mensajes enviados a varios usuarios.</p></div><button type="button" class="btn" id="open-admin-broadcast">Notificar a Todos</button></div><div id="admin-broadcast-history" class="admin-broadcast-history"><p class="muted">Cargando historial…</p></div>';
  document.getElementById("open-admin-broadcast").onclick=adminBroadcastDialog;
  const {data,error}=await db.from("notifications").select("id,user_id,title,message,data,read_at,created_at,sent_by").eq("type","admin_message").eq("sent_by",currentUser.id).order("created_at",{ascending:false}).limit(500);
  const history=document.getElementById("admin-broadcast-history");if(!history)return;if(error){history.textContent=error.message;return}
