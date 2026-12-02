@@ -851,7 +851,7 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  }
  .mobile-nav-current{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .mobile-nav-chevron{font-size:18px;color:var(--muted);transition:transform .18s ease}
- .mobile-nav-open .mobile-nav-chevron{transform:rotate(180deg)}
+
  .side-nav nav{display:none;width:100%;grid-template-columns:1fr;gap:4px;padding:4px 0 2px}
  .side-nav.mobile-nav-open nav{display:grid}
  .side-nav nav .nav-item{display:flex;justify-content:flex-start;align-items:center;gap:12px;width:100%;min-height:42px;padding:9px 13px;text-align:left;white-space:normal}
