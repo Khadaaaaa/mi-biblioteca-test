@@ -1124,3 +1124,19 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
     margin-inline:0;
   }
 }
+
+
+/* Administración: acciones compactas y controles agrupados en Modificar */
+.admin-row-actions{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.admin-row-actions>.admin-icon-action,
+.admin-modify-menu>.admin-icon-action{width:auto;min-width:0}
+.admin-modify-menu{position:relative;display:inline-flex;flex:none}
+.admin-modify-menu>summary{list-style:none;cursor:pointer}
+.admin-modify-menu>summary::-webkit-details-marker{display:none}
+.admin-modify-menu>summary::marker{content:""}
+.admin-modify-options{position:absolute;top:calc(100% + 7px);left:0;z-index:25;display:grid;gap:6px;min-width:145px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.admin-modify-options .btn{width:100%;text-align:left;white-space:nowrap}
+@media(max-width:760px){
+  .admin-row-actions{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}
+  .admin-modify-options{left:auto;right:0}
+}
