@@ -924,3 +924,18 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .calendar-notification-card p{margin:6px 0 0;}
 .calendar-notification-card .calendar-event-actions{display:flex;flex-wrap:wrap;gap:8px;}
 @media(max-width:600px){.calendar-notification-card .calendar-event-actions{display:grid;grid-template-columns:1fr;}.calendar-notification-card .calendar-event-actions .btn{width:100%;}}
+
+
+/* Campana y etiquetas de ayuda en la navegación */
+.notification-bell-button{position:relative;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.notification-bell-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notification-bell-button:hover,.notification-bell-button:focus-visible{background:var(--surface-2);border-color:var(--accent);transform:translateY(-1px);outline:none}
+.notification-bell-button .top-notification-count{position:absolute;top:-5px;right:-6px;margin:0;min-width:19px;height:19px;padding:0 5px;border:2px solid var(--surface);font-size:10px}
+.notification-bell-button .top-notification-count[hidden]{display:none}
+.notification-card-heading{display:flex;align-items:center;gap:9px}
+.notification-unread-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent,#7c65a8)}
+.notification-unread-dot[hidden]{display:none}
+.calendar-notification-card.is-read{opacity:.78}
+.notification-card-date{font-size:11px;color:var(--muted)}
+.calendar-notifications-toolbar{display:flex;justify-content:flex-end;margin-top:10px}
+@media(max-width:420px){.top-actions{gap:8px}.notification-bell-button{width:38px;height:38px}}
