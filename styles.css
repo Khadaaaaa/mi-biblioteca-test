@@ -1088,33 +1088,41 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 }
 
 
-/* Escritorio: la barra lateral ocupa solo su propia columna y no se estira
-   con la altura de las tablas del panel de administración. */
+
+/* Panel responsive: recuperar el contenedor centrado y los gutters laterales.
+   El ancho de la navegación acompaña el viewport y el contenido usa el resto. */
 @media(min-width:761px){
   .app-layout{
-    grid-template-columns:230px minmax(0,1fr);
-    align-items:start;
+    width:100%;
+    max-width:1680px;
+    margin-inline:auto;
+    grid-template-columns:clamp(210px,17vw,250px) minmax(0,1fr);
+    align-items:stretch;
   }
   .app-layout.sidebar-collapsed{
     grid-template-columns:76px minmax(0,1fr);
   }
   .app-layout>.side-nav{
-    grid-column:1;
-    grid-row:1;
-    align-self:start;
-    position:sticky;
-    top:0;
-    height:100vh;
+    position:relative;
+    top:auto;
+    height:auto;
     min-height:100vh;
+    align-self:stretch;
   }
   .app-layout>.app-shell{
-    grid-column:2;
-    grid-row:1;
+    min-width:0;
+    width:100%;
+    padding-inline:clamp(20px,3vw,48px);
+  }
+  .app-layout>.app-shell>.notes-page,
+  .app-layout>.app-shell>.notes-page>.admin-activity-section{
     min-width:0;
     width:100%;
   }
-  .app-layout>.app-shell>.notes-page{
-    min-width:0;
+  .admin-users-table-wrap,
+  .admin-activity-section .academic-table-wrap{
     width:100%;
+    max-width:100%;
+    margin-inline:0;
   }
 }
