@@ -914,3 +914,13 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .admin-user-details-name{display:grid;gap:4px;min-width:0}
 .admin-user-details-name strong{font-size:17px;overflow-wrap:anywhere}
 .admin-user-details-name .muted{font-size:12px;overflow-wrap:anywhere}
+
+
+/* Notificaciones de cambios en eventos globales */
+.notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;margin-left:5px;padding:0 5px;border-radius:999px;background:var(--accent,#7c65a8);color:#fff;font-size:11px;font-weight:800;}
+.calendar-notifications-box{max-width:680px;}
+.calendar-notifications-list{display:grid;gap:12px;max-height:min(58vh,560px);overflow:auto;margin:16px 0;}
+.calendar-notification-card{display:grid;gap:12px;padding:15px;border:1px solid var(--border,#e8e2ef);border-radius:14px;background:var(--surface,#fff);}
+.calendar-notification-card p{margin:6px 0 0;}
+.calendar-notification-card .calendar-event-actions{display:flex;flex-wrap:wrap;gap:8px;}
+@media(max-width:600px){.calendar-notification-card .calendar-event-actions{display:grid;grid-template-columns:1fr;}.calendar-notification-card .calendar-event-actions .btn{width:100%;}}
