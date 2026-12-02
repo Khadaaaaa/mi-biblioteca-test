@@ -956,3 +956,28 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 
 /* Favoritos personales de materias y carpetas */
 .subject-favorite-button{position:absolute;top:12px;right:48px;z-index:2;width:34px;height:34px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.9);color:#9b7b35;font-size:20px;cursor:pointer;display:grid;place-items:center}.subject-favorite-button:hover{background:#fff4d6;transform:translateY(-1px)}.admin-activity-section{margin-top:36px}.admin-activity-section .academic-table-wrap{overflow:auto}
+
+
+/* Administración móvil: evitar columnas estrechas y usar acciones compactas */
+@media(max-width:760px){
+  .admin-users-table tr{min-width:0}
+  .admin-users-table td{min-width:0;gap:10px;text-align:left}
+  .admin-users-table td::before{flex:0 0 34%;max-width:34%}
+  .admin-users-table td:nth-child(1){align-items:center}
+  .admin-users-table .admin-user-name-cell{justify-content:flex-start;max-width:none;width:100%;margin:0;gap:10px}
+  .admin-users-table .admin-user-name{min-width:0;overflow-wrap:anywhere;word-break:normal;text-align:left}
+  .admin-users-table .admin-row-actions{width:auto;min-width:0;max-width:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+  .admin-users-table .admin-icon-action{width:42px;height:42px;min-width:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:0;line-height:1;white-space:nowrap}
+  .admin-users-table .admin-icon-action::before{font-size:20px;font-weight:700;line-height:1}
+  .admin-users-table .admin-icon-action.action-view::before{content:"ⓘ"}
+  .admin-users-table .admin-icon-action.action-edit::before{content:"✎"}
+  .admin-users-table .admin-icon-action.action-toggle::before{content:"⏻"}
+  .admin-users-table td:last-child{align-items:center}
+}
+@media(max-width:420px){
+  .admin-users-table tr{padding:10px 12px}
+  .admin-users-table td{gap:7px;font-size:12px}
+  .admin-users-table td::before{flex-basis:30%;max-width:30%;font-size:11px}
+  .admin-users-table .admin-row-actions{gap:6px}
+  .admin-users-table .admin-icon-action{width:38px;height:38px;min-width:38px}
+}
