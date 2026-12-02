@@ -1086,3 +1086,35 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   overscroll-behavior-x:contain;
   -webkit-overflow-scrolling:touch;
 }
+
+
+/* Escritorio: la barra lateral ocupa solo su propia columna y no se estira
+   con la altura de las tablas del panel de administración. */
+@media(min-width:761px){
+  .app-layout{
+    grid-template-columns:230px minmax(0,1fr);
+    align-items:start;
+  }
+  .app-layout.sidebar-collapsed{
+    grid-template-columns:76px minmax(0,1fr);
+  }
+  .app-layout>.side-nav{
+    grid-column:1;
+    grid-row:1;
+    align-self:start;
+    position:sticky;
+    top:0;
+    height:100vh;
+    min-height:100vh;
+  }
+  .app-layout>.app-shell{
+    grid-column:2;
+    grid-row:1;
+    min-width:0;
+    width:100%;
+  }
+  .app-layout>.app-shell>.notes-page{
+    min-width:0;
+    width:100%;
+  }
+}
