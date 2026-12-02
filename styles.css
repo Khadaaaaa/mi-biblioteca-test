@@ -947,3 +947,9 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 [data-tooltip]:hover::after,[data-tooltip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 #profile-button-side::after{top:auto;bottom:calc(100% + 7px)}
 @media(max-width:760px){[data-tooltip]::after{top:calc(100% + 6px);left:0;transform:translateY(-3px)}[data-tooltip]:hover::after,[data-tooltip]:focus-visible::after{transform:translateY(0)}}
+
+/* El avatar hereda .avatar{overflow:hidden}; permitir que su tooltip salga del círculo */
+#profile-avatar.avatar-button{overflow:visible!important;z-index:40}
+#profile-avatar .avatar-hint{display:block;right:0;top:calc(100% + 7px);z-index:50;opacity:0;visibility:hidden;transform:translateY(-3px)}
+#profile-avatar:hover .avatar-hint,#profile-avatar:focus-visible .avatar-hint{opacity:1;visibility:visible;transform:translateY(0)}
+.topbar,.top-actions{overflow:visible}
