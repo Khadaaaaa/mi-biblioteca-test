@@ -412,7 +412,7 @@
 .text-link:hover{color:var(--accent)}
 .form-feedback{min-height:1.5em;margin:10px 0 0;color:var(--accent-dark);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .confirm-box .modal-actions .btn.danger{background:#f6dfe2;color:#913d4b}
-.avatar-button{position:relative;padding:0;border:2px solid transparent;cursor:pointer;flex:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.avatar-button{position:relative;overflow:visible;padding:0;border:2px solid transparent;cursor:pointer;flex:none;transition:transform .18s,border-color .18s,box-shadow .18s}
 .avatar-button:hover,.avatar-button:focus-visible{transform:translateY(-2px) scale(1.04);border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
 .avatar-button:active{transform:scale(.97)}
 .avatar-button .avatar-hint{position:absolute;right:0;top:calc(100% + 7px);z-index:5;padding:4px 8px;border-radius:7px;background:var(--text);color:var(--surface);font-size:10px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-3px);transition:.16s}
