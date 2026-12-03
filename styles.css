@@ -1184,3 +1184,36 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .admin-edit-user-action-buttons .btn{
   flex:0 1 auto;
 }
+
+
+/* Estilo global: los botones secundarios/ghost tienen fondo sólido como el
+   botón de acciones de cuenta; las acciones destructivas se distinguen en rojo. */
+.btn.ghost{
+  background:var(--surface-2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.btn.ghost:hover{
+  background:color-mix(in srgb,var(--surface-2) 78%,var(--accent));
+  color:var(--text);
+}
+.btn.danger{
+  background:#f3d9de;
+  color:#922f43;
+  border:1px solid #e9b9c3;
+}
+.btn.danger:hover{
+  background:#eac0c8;
+  color:#7f2034;
+}
+@media(prefers-color-scheme:dark){
+  .btn.danger{
+    background:#642b3a;
+    color:#ffe2e7;
+    border-color:#824052;
+  }
+  .btn.danger:hover{
+    background:#783448;
+    color:#fff0f2;
+  }
+}
