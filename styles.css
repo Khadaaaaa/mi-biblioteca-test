@@ -938,6 +938,18 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .calendar-notification-card.is-read{opacity:.78}
 .notification-card-date{font-size:11px;color:var(--muted)}
 .calendar-notifications-toolbar{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:16px}
+.notification-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:16px}
+.notification-select-control{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 4px 0 0;cursor:pointer}
+.notification-select-control input,.notification-select-all input{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.notification-select-all{display:inline-flex;align-items:center;gap:8px;margin-right:auto;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.notification-card-heading{display:flex;align-items:center;gap:9px;min-width:0}
+.notification-card-heading strong{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .notification-selection-tools{justify-content:stretch}
+ .notification-selection-tools .btn{flex:1 1 auto}
+ .notification-select-all{width:100%;margin:0 0 4px}
+ .calendar-notifications-toolbar .btn{flex:1 1 auto}
+}
 .notification-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin:14px 0}
 .notification-select-control,.notification-select-all{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700}
 .notification-select-control{margin:0 4px 0 0;flex:none}
