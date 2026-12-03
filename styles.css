@@ -1236,3 +1236,81 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
     color:#fff0f2;
   }
 }
+
+
+/* Centro de notificaciones: selección con controles redondeados */
+.notification-selection-tools{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  margin-top:16px;
+}
+.notification-select-all{
+  align-self:flex-start;
+  margin:0;
+}
+.notification-selection-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+}
+.notification-selection-actions #delete-selected-notifications{
+  margin-right:auto;
+}
+.notification-selection-actions #cancel-notification-selection{
+  margin-left:auto;
+}
+.notification-select-control input,
+.notification-select-all input{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-grid;
+  place-content:center;
+  width:19px;
+  height:19px;
+  min-width:19px;
+  margin:0;
+  border:1.5px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  cursor:pointer;
+  transition:background .16s,border-color .16s,box-shadow .16s;
+}
+.notification-select-control input::before,
+.notification-select-all input::before{
+  content:"";
+  width:9px;
+  height:5px;
+  border:2px solid white;
+  border-top:0;
+  border-right:0;
+  transform:rotate(-45deg) scale(0);
+  transform-origin:center;
+  transition:transform .12s ease-in-out;
+}
+.notification-select-control input:checked,
+.notification-select-all input:checked{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.notification-select-control input:checked::before,
+.notification-select-all input:checked::before{
+  transform:rotate(-45deg) scale(1);
+}
+.notification-select-control input:focus-visible,
+.notification-select-all input:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  outline-offset:2px;
+}
+.notification-select-control input:disabled,
+.notification-select-all input:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+@media(max-width:600px){
+  .notification-selection-actions{align-items:center}
+  .notification-selection-actions .btn{flex:0 1 auto}
+}
