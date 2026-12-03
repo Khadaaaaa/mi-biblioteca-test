@@ -17,6 +17,7 @@ let calendarCursor = new Date(new Date().getFullYear(),new Date().getMonth(),1),
 let googleCalendarStatus={loaded:false,connected:false,google_email:null,loading:false};
 let calendarEvents=[], calendarPeriods=[], calendarEventCopies=[], calendarNotifications=[], calendarStatusFilter="all", calendarScopeFilter="all", calendarPeriodFilter="", calendarSearchTerm="", calendarPeriodSearchTerm="";
 let toastTimer;
+let notificationsRealtimeChannel=null;
 
 function toast(message){toastEl.textContent=message;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2800)}
 function esc(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -107,6 +108,52 @@ async function calendarCopyGlobalEvent(id){
   toast("Evento agregado a tu calendario personal.");
   await refresh();
 }
+
+function updateNotificationsRealtimeUI(){
+  const unread=unreadNotificationsCount();
+  const badge=document.querySelector("#notifications-center-button .top-notification-count");
+  if(badge){badge.textContent=unread;badge.hidden=!unread}
+  const calendarButton=document.querySelector("#calendar-notifications");
+  if(calendarButton){
+    const count=unreadNotificationsCount("calendar");
+    calendarButton.innerHTML="Notificaciones "+(count?'<span class="notification-count">'+count+'</span>':"");
+  }
+  if(modalContent?.querySelector(".calendar-notifications-box")){
+    const filter=modalContent.querySelector("#show-all-notifications")?"calendar":"all";
+    notificationsCenterDialog(filter);
+  }
+  if(isAdmin&&document.getElementById("admin-broadcast-history"))void adminBroadcastCenterPanel();
+}
+function subscribeToNotifications(){
+  if(!currentUser)return;
+  if(notificationsRealtimeChannel){void db.removeChannel(notificationsRealtimeChannel);notificationsRealtimeChannel=null}
+  const userId=currentUser.id;
+  let channel=db.channel("notifications-"+userId)
+    .on("postgres_changes",{event:"*",schema:"public",table:"notifications",filter:"user_id=eq."+userId},payload=>{
+      if(currentUser?.id!==userId)return;
+      const row=payload.new||payload.old;
+      if(!row?.id)return;
+      const index=calendarNotifications.findIndex(n=>n.id===row.id);
+      if(payload.eventType==="DELETE"){
+        if(index>=0)calendarNotifications.splice(index,1);
+      }else if(row.user_id===userId){
+        if(index>=0)calendarNotifications[index]={...calendarNotifications[index],...row};
+        else calendarNotifications.unshift(row);
+        calendarNotifications.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+      }
+      updateNotificationsRealtimeUI();
+    });
+  if(isAdmin){
+    channel=channel.on("postgres_changes",{event:"UPDATE",schema:"public",table:"notifications",filter:"sent_by=eq."+userId},()=>{
+      if(currentUser?.id===userId&&document.getElementById("admin-broadcast-history"))void adminBroadcastCenterPanel();
+    });
+  }
+  notificationsRealtimeChannel=channel.subscribe();
+}
+function unsubscribeFromNotifications(){
+  if(notificationsRealtimeChannel){void db.removeChannel(notificationsRealtimeChannel);notificationsRealtimeChannel=null}
+}
+
 function notificationIsCalendar(n){return String(n?.type||"").startsWith("calendar_global_event_")}
 function unreadNotificationsCount(filter="all"){return calendarNotifications.filter(n=>!n.read_at&&(filter==="all"||notificationIsCalendar(n))).length}
 async function adminBroadcastCenterPanel(){
@@ -758,11 +805,11 @@ function renderAcademicRecords(){
   box.querySelectorAll("[data-delete-record]").forEach(b=>b.onclick=async()=>{const r=academicRecords.find(x=>x.id===b.dataset.deleteRecord);if(!await confirmAction("¿Eliminar "+r.subject+" del registro académico?",{title:"Eliminar materia",confirmText:"Eliminar",danger:true}))return;const {error}=await db.from("academic_records").delete().eq("id",r.id);if(error)return toast(error.message);toast("Materia eliminada");await refresh()});
 }
 let activeAuthUserId=null;
-function enterLibrary(user){if(!user)return;currentUser=user;if(activeAuthUserId===user.id)return;activeAuthUserId=user.id;renderShell();void refresh().then(async()=>{const status=await loadGoogleCalendarStatus();if(status.connected)await syncAllPersonalCalendarEvents()})}
+function enterLibrary(user){if(!user)return;currentUser=user;if(activeAuthUserId===user.id)return;unsubscribeFromNotifications();activeAuthUserId=user.id;renderShell();void refresh().then(async()=>{if(currentUser?.id!==user.id)return;subscribeToNotifications();const status=await loadGoogleCalendarStatus();if(status.connected)await syncAllPersonalCalendarEvents()})}
 async function start(){
   db.auth.onAuthStateChange((event,session)=>{
     if(event==="PASSWORD_RECOVERY"&&session){currentUser=session.user;passwordRecoveryDialog();return}
-    if(event==="SIGNED_OUT"||!session){closeModal();recoveryDialogOpen=false;activeAuthUserId=null;currentUser=null;currentProfile=null;isAdmin=false;isCreator=false;adminUsers=[];activityLogs=[];subjects=[];summaries=[];favoriteSummaryIds=new Set();academicRecords=[];calendarEvents=[];calendarPeriods=[];calendarEventCopies=[];calendarNotifications=[];googleCalendarStatus={loaded:false,connected:false,google_email:null,loading:false};activeSubject=null;showTrash=false;currentSection="library";renderLogin();return}
+    if(event==="SIGNED_OUT"||!session){unsubscribeFromNotifications();closeModal();recoveryDialogOpen=false;activeAuthUserId=null;currentUser=null;currentProfile=null;isAdmin=false;isCreator=false;adminUsers=[];activityLogs=[];subjects=[];summaries=[];favoriteSummaryIds=new Set();academicRecords=[];calendarEvents=[];calendarPeriods=[];calendarEventCopies=[];calendarNotifications=[];googleCalendarStatus={loaded:false,connected:false,google_email:null,loading:false};activeSubject=null;showTrash=false;currentSection="library";renderLogin();return}
     currentUser=session.user;
     if(event==="SIGNED_IN"||event==="INITIAL_SESSION")setTimeout(()=>enterLibrary(session.user),0);
   });
