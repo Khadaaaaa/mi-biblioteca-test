@@ -1314,3 +1314,48 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   .notification-selection-actions{align-items:center}
   .notification-selection-actions .btn{flex:0 1 auto}
 }
+
+
+/* Permisos: reutiliza exactamente el checkbox redondeado del centro de notificaciones */
+.access-tree-row input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-grid;
+  place-content:center;
+  width:19px;
+  height:19px;
+  min-width:19px;
+  margin:0;
+  border:1.5px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  cursor:pointer;
+  flex:0 0 19px;
+  transition:background .16s,border-color .16s,box-shadow .16s;
+}
+.access-tree-row input[type="checkbox"]::before{
+  content:"";
+  width:9px;
+  height:5px;
+  border:2px solid white;
+  border-top:0;
+  border-right:0;
+  transform:rotate(-45deg) scale(0);
+  transform-origin:center;
+  transition:transform .12s ease-in-out;
+}
+.access-tree-row input[type="checkbox"]:checked{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.access-tree-row input[type="checkbox"]:checked::before{
+  transform:rotate(-45deg) scale(1);
+}
+.access-tree-row input[type="checkbox"]:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  outline-offset:2px;
+}
+.access-tree-row input[type="checkbox"]:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
