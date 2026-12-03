@@ -122,7 +122,6 @@ function updateNotificationsRealtimeUI(){
     const filter=modalContent.querySelector("#show-all-notifications")?"calendar":"all";
     notificationsCenterDialog(filter);
   }
-  if(isAdmin&&document.getElementById("admin-broadcast-history"))void adminBroadcastCenterPanel();
 }
 function subscribeToNotifications(){
   if(!currentUser)return;
@@ -131,7 +130,7 @@ function subscribeToNotifications(){
   let channel=db.channel("notifications-"+userId)
     .on("postgres_changes",{event:"*",schema:"public",table:"notifications",filter:"user_id=eq."+userId},payload=>{
       if(currentUser?.id!==userId)return;
-      const row=payload.new||payload.old;
+      const row=payload.eventType==="DELETE"?payload.old:payload.new;
       if(!row?.id)return;
       const index=calendarNotifications.findIndex(n=>n.id===row.id);
       if(payload.eventType==="DELETE"){
