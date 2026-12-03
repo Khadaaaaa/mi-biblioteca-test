@@ -18,7 +18,6 @@ let googleCalendarStatus={loaded:false,connected:false,google_email:null,loading
 let calendarEvents=[], calendarPeriods=[], calendarEventCopies=[], calendarNotifications=[], calendarStatusFilter="all", calendarScopeFilter="all", calendarPeriodFilter="", calendarSearchTerm="", calendarPeriodSearchTerm="";
 let toastTimer;
 let notificationsRealtimeChannel=null;
-let notificationSelectionMode=false, selectedNotificationIds=new Set();
 
 function toast(message){toastEl.textContent=message;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2800)}
 function esc(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -188,37 +187,15 @@ function notificationsCenterDialog(filter="all"){
     const dateText=v=>v?.starts_on?calendarFormatDate(v.starts_on)+(v.ends_on&&v.ends_on!==v.starts_on?" – "+calendarFormatDate(v.ends_on):""):"";
     const calendarActions=isCalendar&&!n.read_at?`<div class="calendar-event-actions"><button type="button" class="btn secondary" data-calendar-notification-action="accept" data-notification-id="${n.id}">${deleted?"Eliminar mi copia":"Actualizar evento"}</button><button type="button" class="btn ghost" data-calendar-notification-action="keep" data-notification-id="${n.id}">${deleted?"Conservar mi copia":"Mantener el mío"}</button></div>`:"";
     const genericAction=!isCalendar&&!n.read_at?`<button type="button" class="btn ghost" data-mark-notification-read="${n.id}">Marcar como leída</button>`:"";
-    const selection=notificationSelectionMode?`<label class="notification-select-control"><input type="checkbox" data-notification-select="${n.id}" ${selectedNotificationIds.has(n.id)?"checked":""}><span>Seleccionar</span></label>`:"";
-    return `<article class="calendar-notification-card ${n.read_at?"is-read":"is-unread"}"><div class="notification-card-heading">${selection}<strong>${esc(n.title)}</strong><span class="notification-unread-dot" ${n.read_at?'hidden':""}></span></div><p>${esc(n.message)}</p>${isCalendar&&!deleted?`<p class="muted">Antes: ${esc(dateText(old))} · Ahora: ${esc(dateText(next))}</p>`:""}<span class="notification-card-date">${esc(dateLabel(n.created_at))}</span>${notificationSelectionMode?"":(calendarActions||genericAction)}</article>`;
+    return `<article class="calendar-notification-card ${n.read_at?"is-read":"is-unread"}"><div class="notification-card-heading"><strong>${esc(n.title)}</strong><span class="notification-unread-dot" ${n.read_at?'hidden':""}></span></div><p>${esc(n.message)}</p>${isCalendar&&!deleted?`<p class="muted">Antes: ${esc(dateText(old))} · Ahora: ${esc(dateText(next))}</p>`:""}<span class="notification-card-date">${esc(dateLabel(n.created_at))}</span>${calendarActions||genericAction}</article>`;
   }).join("");
   const unread=unreadNotificationsCount(filter);
-  const selectedCount=visible.filter(n=>selectedNotificationIds.has(n.id)).length;
-  const toolbar=notificationSelectionMode
-    ? `<div class="notification-selection-tools"><label class="notification-select-all"><input type="checkbox" id="select-all-notifications" ${visible.length&&selectedCount===visible.length?"checked":""} ${!visible.length?"disabled":""}> Seleccionar todas</label><button type="button" class="btn ghost" id="cancel-notification-selection">Cancelar</button><button type="button" class="btn danger" id="delete-selected-notifications" ${selectedCount?"":"disabled"}>Eliminar seleccionadas (${selectedCount})</button></div>`
-    : `<div class="calendar-notifications-toolbar">${filter==="all"?`<button type="button" class="btn ghost" id="mark-all-notifications-read" ${unread?"":"disabled"}>Marcar todas como leídas</button>`:'<button type="button" class="btn ghost" id="show-all-notifications">Ver todas las notificaciones</button>'}${visible.length?'<button type="button" class="btn danger" id="start-notification-selection">Eliminar</button>':""}</div>`;
-  showModal(`<div class="modal-box calendar-notifications-box"><span class="eyebrow">Mi Biblioteca</span><h2>Centro de notificaciones</h2><p class="muted">${unread?unread+" notificación"+(unread===1?" sin leer":"es sin leer"):"Estás al día."}</p>${isAdmin?'<div id="admin-broadcast-center-panel"></div>':""}<div class="calendar-notifications-list">${rows||'<p class="muted">Todavía no tenés notificaciones.</p>'}</div>${toolbar}<div class="modal-actions"><button type="button" class="btn ghost" id="close-calendar-notifications">Cerrar</button></div></div>`);
-  document.getElementById("close-calendar-notifications").onclick=()=>{notificationSelectionMode=false;selectedNotificationIds.clear();closeModal()};if(isAdmin)adminBroadcastCenterPanel();
+  showModal(`<div class="modal-box calendar-notifications-box"><span class="eyebrow">Mi Biblioteca</span><h2>Centro de notificaciones</h2><p class="muted">${unread?unread+" notificación"+(unread===1?" sin leer":"es sin leer"):"Estás al día."}</p>${isAdmin?'<div id="admin-broadcast-center-panel"></div>':""}<div class="calendar-notifications-toolbar">${filter==="all"?'<button type="button" class="btn ghost" id="mark-all-notifications-read" '+(unread?'':'disabled')+'>Marcar todas como leídas</button>':'<button type="button" class="btn ghost" id="show-all-notifications">Ver todas las notificaciones</button>'}</div><div class="calendar-notifications-list">${rows||'<p class="muted">Todavía no tenés notificaciones.</p>'}</div><div class="modal-actions"><button type="button" class="btn ghost" id="close-calendar-notifications">Cerrar</button></div></div>`);
+  document.getElementById("close-calendar-notifications").onclick=closeModal;if(isAdmin)adminBroadcastCenterPanel();
   const allButton=document.getElementById("show-all-notifications");if(allButton)allButton.onclick=()=>notificationsCenterDialog("all");
   const markAll=document.getElementById("mark-all-notifications-read");if(markAll)markAll.onclick=markAllNotificationsRead;
-  const startSelection=document.getElementById("start-notification-selection");if(startSelection)startSelection.onclick=()=>{notificationSelectionMode=true;selectedNotificationIds.clear();notificationsCenterDialog(filter)};
-  const cancelSelection=document.getElementById("cancel-notification-selection");if(cancelSelection)cancelSelection.onclick=()=>{notificationSelectionMode=false;selectedNotificationIds.clear();notificationsCenterDialog(filter)};
-  const selectAll=document.getElementById("select-all-notifications");if(selectAll)selectAll.onchange=()=>{selectedNotificationIds=new Set(selectAll.checked?visible.map(n=>n.id):[]);notificationsCenterDialog(filter)};
-  document.querySelectorAll("[data-notification-select]").forEach(input=>input.onchange=()=>{if(input.checked)selectedNotificationIds.add(input.dataset.notificationSelect);else selectedNotificationIds.delete(input.dataset.notificationSelect);notificationsCenterDialog(filter)});
-  const deleteSelected=document.getElementById("delete-selected-notifications");if(deleteSelected)deleteSelected.onclick=deleteSelectedNotifications;
   document.querySelectorAll("[data-calendar-notification-action]").forEach(button=>button.onclick=()=>calendarResolveNotification(button.dataset.notificationId,button.dataset.calendarNotificationAction));
   document.querySelectorAll("[data-mark-notification-read]").forEach(button=>button.onclick=()=>markNotificationRead(button.dataset.markNotificationRead));
-}
-function deleteSelectedNotifications(){
-  const ids=[...selectedNotificationIds].filter(id=>calendarNotifications.some(n=>n.id===id));
-  if(!ids.length)return toast("Seleccioná al menos una notificación.");
-  if(!await confirmAction("Se eliminarán definitivamente "+ids.length+" notificación"+(ids.length===1?"":"es")+". Esta acción no se puede deshacer.",{title:"Eliminar notificaciones",confirmText:"Eliminar",danger:true}))return;
-  const {error}=await db.from("notifications").delete().in("id",ids).eq("user_id",currentUser.id);
-  if(error)return toast(error.message);
-  calendarNotifications=calendarNotifications.filter(n=>!ids.includes(n.id));
-  selectedNotificationIds.clear();notificationSelectionMode=false;
-  toast(ids.length===1?"Notificación eliminada.":ids.length+" notificaciones eliminadas.");
-  notificationsCenterDialog("all");
-  updateNotificationsRealtimeUI();
 }
 function calendarNotificationsDialog(){notificationsCenterDialog("calendar")}
 async function markNotificationRead(id){
