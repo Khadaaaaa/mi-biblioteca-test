@@ -1435,3 +1435,17 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .activity-detail-modal .activity-detail-row span{flex-basis:100%;min-width:0}
  .activity-detail-modal .activity-detail-row strong{flex-basis:100%;text-align:left}
 }
+
+/* Detalle compacto: el diálogo se ajusta al contenido sin ocupar todo el ancho */
+#modal:has(.activity-detail-modal){width:fit-content;max-width:min(560px,calc(100vw - 24px));min-width:min(320px,calc(100vw - 24px));box-sizing:border-box;overflow-x:hidden;overflow-y:auto}
+.activity-detail-modal{width:100%;max-width:100%;min-width:0;padding:24px;box-sizing:border-box}
+.activity-detail-modal .activity-details-content{width:fit-content;max-width:100%;min-width:0}
+.activity-detail-modal .activity-detail-section{width:fit-content;max-width:100%;min-width:0}
+.activity-detail-modal .activity-detail-row{display:grid;grid-template-columns:minmax(112px,auto) minmax(0,1fr);gap:18px;width:fit-content;min-width:min(320px,100%);max-width:100%;align-items:start}
+.activity-detail-modal .activity-detail-row span{min-width:0;flex:none}
+.activity-detail-modal .activity-detail-row strong{min-width:0;text-align:left;overflow-wrap:anywhere}
+@media(max-width:600px){
+ #modal:has(.activity-detail-modal){width:calc(100vw - 20px);max-width:calc(100vw - 20px);min-width:0}
+ .activity-detail-modal{padding:20px 16px}
+ .activity-detail-modal .activity-detail-row{width:100%;min-width:0;grid-template-columns:minmax(90px,35%) minmax(0,1fr);gap:10px}
+}
