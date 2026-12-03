@@ -1407,3 +1407,15 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .activity-color-swatch{display:inline-block;width:30px;height:24px;border:1px solid rgba(40,30,50,.18);border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .activity-detail-modal .modal-actions{justify-content:flex-end}
 @media(max-width:600px){.activity-detail-modal{width:calc(100vw - 20px);max-height:88vh}.activity-modal-meta{flex-direction:column;gap:5px}}
+
+/* Las subcarpetas usan exactamente la tarjeta de materia, sin fondo continuo */
+#subfolder-list .subject-card{background:var(--surface);border-color:var(--line);border-radius:24px;box-shadow:var(--shadow)}
+#subfolder-list .subject-cover{height:118px;background:var(--subject-color,#eee8f7)}
+#subfolder-list .subject-info{padding:17px}
+#subfolder-list .subject-info h3{color:var(--text)}
+#subfolder-list .subject-info p{color:var(--muted)}
+#subfolder-list .subject-symbol{font-size:38px}
+@media(min-width:761px){#subfolder-list .subject-cover{height:132px}#subfolder-list .subject-info{padding:19px}}
+/* El selector ocupa el ancho de su texto visible, sin reservar espacio para la flecha */
+.student-study-status{field-sizing:content;min-width:0;width:fit-content;max-width:100%;padding:6px 9px!important}
+.subject-status-row .student-study-status{width:fit-content;max-width:calc(100% - 42px)}
