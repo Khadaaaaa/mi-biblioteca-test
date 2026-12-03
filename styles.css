@@ -1419,3 +1419,19 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 /* El selector ocupa el ancho de su texto visible, sin reservar espacio para la flecha */
 .student-study-status{field-sizing:content;min-width:0;width:fit-content;max-width:100%;padding:6px 9px!important}
 .subject-status-row .student-study-status{width:fit-content;max-width:calc(100% - 42px)}
+
+/* El diálogo nativo también debe crecer junto al detalle, no recortar su contenido */
+#modal:has(.activity-detail-modal){width:min(680px,calc(100vw - 24px));max-width:min(680px,calc(100vw - 24px));box-sizing:border-box;overflow-x:hidden;overflow-y:auto}
+.activity-detail-modal{width:100%;max-width:100%;min-width:0;max-height:min(82vh,820px);box-sizing:border-box;overflow-x:hidden;overflow-y:auto}
+.activity-detail-modal *{box-sizing:border-box}
+.activity-detail-modal .activity-details-content{width:100%;min-width:0;max-width:100%}
+.activity-detail-modal .activity-detail-row{width:100%;min-width:0;flex-wrap:wrap;overflow-wrap:anywhere}
+.activity-detail-modal .activity-detail-row span{flex:0 1 38%;min-width:90px}
+.activity-detail-modal .activity-detail-row strong{flex:1 1 55%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:600px){
+ #modal:has(.activity-detail-modal){width:calc(100vw - 20px);max-width:calc(100vw - 20px);margin:auto}
+ .activity-detail-modal{width:100%;max-height:88vh;padding:20px 16px}
+ .activity-detail-modal .activity-detail-row{gap:7px}
+ .activity-detail-modal .activity-detail-row span{flex-basis:100%;min-width:0}
+ .activity-detail-modal .activity-detail-row strong{flex-basis:100%;text-align:left}
+}
