@@ -1359,3 +1359,30 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
   opacity:.5;
   cursor:not-allowed;
 }
+
+/* Tarjetas de materias: favorito y progreso coherentes con las tarjetas de archivos */
+.subject-favorite-button{
+  position:absolute;
+  z-index:2;
+  top:12px;
+  left:12px;
+  min-width:36px;
+  min-height:36px;
+  padding:6px 10px;
+  border:1px solid color-mix(in srgb,var(--line) 80%,var(--accent));
+  border-radius:12px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent)!important;
+  color:var(--accent-dark)!important;
+  box-shadow:0 3px 10px rgba(30,20,50,.08);
+}
+.subject-favorite-button:hover{background:var(--surface)!important;color:var(--accent)!important}
+.subject-info .student-study-status-label{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:700;color:var(--muted)}
+.subject-info .student-study-status{min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:12px}
+.subject-info>.study-status{display:inline-flex;margin-top:10px}
+.activity-details-content{display:grid;gap:12px;min-width:0;max-width:min(620px,70vw);padding:10px 0}
+.activity-detail-section{display:grid;gap:7px}
+.activity-detail-heading{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.activity-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:12px}
+.activity-detail-row span{color:var(--muted);flex:0 0 42%}
+.activity-detail-row strong{min-width:0;text-align:right;overflow-wrap:anywhere;font-weight:650}
+@media(max-width:600px){.activity-details-content{max-width:calc(100vw - 90px)}.activity-detail-row{gap:8px}.activity-detail-row span{flex-basis:38%}}
