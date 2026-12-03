@@ -948,7 +948,7 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .notification-selection-tools{justify-content:stretch}
  .notification-selection-tools .btn{flex:1 1 auto}
  .notification-select-all{width:100%;margin:0 0 4px}
- .calendar-notifications-toolbar .btn{flex:1 1 auto}
+ .calendar-notifications-toolbar .btn{flex:0 1 auto}
 }
 .notification-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin:14px 0}
 .notification-select-control,.notification-select-all{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700}
