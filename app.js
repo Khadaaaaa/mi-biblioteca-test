@@ -661,7 +661,16 @@ function activityDetailsMarkup(log){
  const primary=isDeleted?(details.old||details.new):(details.new||details.old),secondary=!isDeleted&&log.action==="updated"?details.old:null;
  let output=section(isDeleted?"Datos del elemento eliminado":log.action==="updated"?"Datos actuales":"Datos del elemento",primary)+section("Datos anteriores",secondary);
  const typeExists=JSON.stringify(primary||{}).match(/"(?:file_type|mime_type|content_type)"\s*:/i);
- if(log.resource_type!=="subject"&&!typeExists){const match=String(log.resource_name||"").match(/\.([a-z0-9]{2,6})$/i);if(match){const type=fileType(match[1]);output=output.replace("</section>",`<div class="activity-detail-row"><span>Tipo de archivo</span><strong>${esc(type)}</strong></div></section>`)}}
+ if(log.resource_type!=="subject"&&!typeExists){
+  const summary=summaries.find(item=>String(item.id)===String(log.resource_id));
+  const storagePath=summary?.storage_path||primary?.storage_path||primary?.path||"";
+  const filename=storagePath||log.resource_name||primary?.title||"";
+  const match=String(filename).match(/\.([a-z0-9]{2,8})(?:$|[?#])/i);
+  const extension=match?.[1]||"";
+  const type=extension?fileType(extension):"";
+  if(type&&output)output=output.replace("</section>",`<div class="activity-detail-row"><span>Tipo de archivo</span><strong>${esc(type)}</strong></div></section>`);
+  else if(type)output=`<section class="activity-detail-section"><strong class="activity-detail-heading">Datos del elemento</strong><div class="activity-detail-row"><span>Tipo de archivo</span><strong>${esc(type)}</strong></div></section>`;
+ }
  return output||'<p class="muted">No hay información adicional para mostrar.</p>';
 }
 function activityLocationSubjectId(log){
