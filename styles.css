@@ -1386,3 +1386,15 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .activity-detail-row span{color:var(--muted);flex:0 0 42%}
 .activity-detail-row strong{min-width:0;text-align:right;overflow-wrap:anywhere;font-weight:650}
 @media(max-width:600px){.activity-details-content{max-width:calc(100vw - 90px)}.activity-detail-row{gap:8px}.activity-detail-row span{flex-basis:38%}}
+
+/* Los estados de carpetas y archivos comparten la misma paleta y presentación */
+.subject-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-width:0}
+.subject-status-row .student-study-status-label{margin:0;min-width:0;gap:6px}
+.subject-status-row .student-study-status{min-width:0;width:auto;max-width:calc(100% - 42px);padding:6px 10px}
+.subject-status-row>.study-status{margin:0;flex:none}
+.subject-status-row .subject-favorite-button{position:static;flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:10px;font-size:20px;display:grid;place-items:center}
+.student-study-status{background-image:none!important;padding-right:11px!important}
+.subject-info .student-study-status{background-color:var(--surface-2);color:var(--text)}
+.subject-info .student-study-status.status-pendiente{background-color:#eee9f7;border-color:#ded5eb;color:#635477}
+.subject-info .student-study-status.status-en-estudio{background-color:#fff0cf;border-color:#f2dfb2;color:#805c20}
+.subject-info .student-study-status.status-estudiado{background-color:#dff1e4;border-color:#c8e5d0;color:#356b48}
