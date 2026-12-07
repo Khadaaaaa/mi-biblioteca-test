@@ -1556,3 +1556,9 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 
 /* Eliminar alineado a la izquierda en la misma fila de acciones */
 .modal-actions .academic-delete-inline{margin-right:auto}
+
+
+/* Alinear el título del semestre junto a su flecha, como en los años */
+.academic-semester-head{justify-content:flex-start}
+.academic-semester-head>.academic-semester-title{flex:0 1 auto;min-width:0;text-align:left}
+.academic-semester-head>.academic-actions-wrap{margin-left:auto;flex:0 0 auto}
