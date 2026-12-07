@@ -1504,3 +1504,23 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .academic-actions-menu .btn{width:100%;min-height:34px;padding:7px 10px;text-align:left;font-size:12px;white-space:nowrap}
 .academic-color-control .color-row{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){.academic-year-summary{gap:8px}.academic-year-count{font-size:11px}.academic-more-button{width:32px;height:32px}.academic-semester-head{align-items:center;flex-direction:row}.academic-semester-block>.subject-grid{padding-left:8px;padding-right:8px}}
+
+.home-collapsible-section{margin:0 0 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
+.home-collapsible-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;cursor:pointer;list-style:none}
+.home-collapsible-heading::-webkit-details-marker{display:none}
+.home-collapsible-heading>span:first-child{display:grid;gap:3px}
+.home-collapsible-heading strong{font-size:16px}
+.home-collapsible-heading small{font-size:12px;color:var(--muted)}
+.home-section-chevron{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .18s}
+.home-collapsible-section[open] .home-section-chevron{transform:rotate(45deg)}
+.home-collapsible-section>.summary-grid{padding:0 16px 16px}
+.subject-actions{display:flex;align-items:center;gap:9px}
+.folder-sort-menu{position:relative}
+.folder-sort-menu>summary{list-style:none;cursor:pointer}
+.folder-sort-menu>summary::-webkit-details-marker{display:none}
+.folder-sort-popover{position:absolute;z-index:35;right:0;top:calc(100% + 7px);min-width:190px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.folder-sort-popover label{display:grid;gap:7px;font-size:12px;color:var(--muted)}
+.academic-year-block{overflow:visible}
+.academic-actions-menu{position:fixed;z-index:1000}
+.academic-edit-danger{display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.home-collapsible-heading{padding:13px}.subject-actions{gap:6px}.folder-sort-popover{min-width:175px}}
