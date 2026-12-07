@@ -1544,3 +1544,11 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .academic-semester-head{display:flex;align-items:center}
 .academic-semester-head::before{content:"";width:9px;height:9px;margin-right:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .18s ease;flex:none}
 .academic-semester-block[open]>.academic-semester-head::before{transform:rotate(45deg)}
+
+
+/* En móvil, mantener el título del semestre en línea y las acciones a la derecha */
+@media(max-width:600px){
+ .academic-semester-head{align-items:center;flex-direction:row;justify-content:flex-start;gap:9px}
+ .academic-semester-head>.academic-semester-title{display:block;flex:1 1 auto;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .academic-semester-head>.academic-actions-wrap{display:inline-flex;flex:0 0 auto;width:auto;justify-content:flex-end;margin-left:auto}
+}
