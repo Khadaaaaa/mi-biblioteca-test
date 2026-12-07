@@ -1552,3 +1552,7 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .academic-semester-head>.academic-semester-title{display:block;flex:1 1 auto;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .academic-semester-head>.academic-actions-wrap{display:inline-flex;flex:0 0 auto;width:auto;justify-content:flex-end;margin-left:auto}
 }
+
+
+/* Eliminar alineado a la izquierda en la misma fila de acciones */
+.modal-actions .academic-delete-inline{margin-right:auto}
