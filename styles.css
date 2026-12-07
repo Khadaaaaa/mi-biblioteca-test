@@ -1487,3 +1487,20 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
  .academic-semester-head .btn{flex:0 1 auto}
  .academic-unassigned-block{padding:14px}
 }
+
+.academic-year-block{border-color:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 72%,var(--line));border-left:5px solid var(--academic-group-color,#DCCFF5)}
+.academic-year-block[open]>.academic-year-summary{background:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 20%,var(--surface))}
+.academic-year-content{border-top-color:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 45%,var(--line))}
+.academic-semester-block{position:relative;margin-top:13px;padding:0 0 12px 14px;border:1px solid color-mix(in srgb,var(--academic-group-color,#DCCFF5) 70%,var(--line));border-left:4px solid var(--academic-group-color,#DCCFF5);border-radius:13px;background:var(--surface)}
+.academic-semester-block+.academic-semester-block{margin-top:13px;border-top:1px solid color-mix(in srgb,var(--academic-group-color,#DCCFF5) 70%,var(--line))}
+.academic-semester-head{min-height:52px;margin:0;padding:10px 12px;list-style:none;cursor:pointer}
+.academic-semester-head::-webkit-details-marker{display:none}
+.academic-semester-title{font-family:Manrope,sans-serif;font-size:14px;font-weight:800}
+.academic-semester-block>.subject-grid{padding:0 12px 5px 19px}
+.academic-actions-wrap{position:relative;display:inline-flex;align-items:center;flex:none}
+.academic-more-button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:23px;font-weight:800;line-height:1;cursor:pointer}
+.academic-actions-menu{position:absolute;z-index:30;top:calc(100% + 6px);right:0;display:grid;gap:5px;min-width:160px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.academic-actions-menu[hidden]{display:none}
+.academic-actions-menu .btn{width:100%;min-height:34px;padding:7px 10px;text-align:left;font-size:12px;white-space:nowrap}
+.academic-color-control .color-row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.academic-year-summary{gap:8px}.academic-year-count{font-size:11px}.academic-more-button{width:32px;height:32px}.academic-semester-head{align-items:center;flex-direction:row}.academic-semester-block>.subject-grid{padding-left:8px;padding-right:8px}}
