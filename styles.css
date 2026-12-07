@@ -1521,6 +1521,6 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .folder-sort-popover{position:absolute;z-index:35;right:0;top:calc(100% + 7px);min-width:190px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
 .folder-sort-popover label{display:grid;gap:7px;font-size:12px;color:var(--muted)}
 .academic-year-block{overflow:visible}
-.academic-actions-menu{position:fixed;z-index:1000}
+.academic-actions-menu{position:fixed;z-index:1000;max-height:calc(100vh - 24px);overflow:auto}
 .academic-edit-danger{display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){.home-collapsible-heading{padding:13px}.subject-actions{gap:6px}.folder-sort-popover{min-width:175px}}
