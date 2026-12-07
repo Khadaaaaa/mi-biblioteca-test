@@ -1534,3 +1534,7 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .academic-year-content{border-bottom-left-radius:16px;border-bottom-right-radius:16px;background:var(--surface)}
 .folder-sort-popover{display:grid;gap:10px}
 .folder-sort-popover>#new-academic-year{width:100%;text-align:left;justify-content:flex-start}
+
+
+/* Separación sutil entre los bloques de años */
+.academic-years-section #academic-year-list{display:grid;gap:8px}
