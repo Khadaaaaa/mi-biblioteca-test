@@ -1456,3 +1456,34 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 .activity-detail-modal .activity-detail-row{display:grid;width:100%;min-width:0;max-width:100%;grid-template-columns:minmax(90px,32%) minmax(0,1fr);gap:14px}
 .activity-detail-modal .activity-detail-row span{min-width:0}
 .activity-detail-modal .activity-detail-row strong{min-width:0;text-align:right;overflow-wrap:anywhere}
+
+
+/* Organización de materias por año y semestre */
+.academic-years-section{display:grid;gap:14px}
+.academic-year-block{border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.academic-year-summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:16px 20px;cursor:pointer;list-style:none}
+.academic-year-summary::-webkit-details-marker{display:none}
+.academic-year-summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .18s ease;flex:none}
+.academic-year-block[open]>.academic-year-summary::before{transform:rotate(45deg)}
+.academic-year-title{font-family:Manrope,sans-serif;font-size:18px;font-weight:800;color:var(--text)}
+.academic-year-count{margin-left:auto;color:var(--muted);font-size:12px}
+.academic-year-content{padding:0 20px 20px;border-top:1px solid var(--line)}
+.academic-year-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:14px 0 4px}
+.academic-semester-block{padding:17px 0 5px}
+.academic-semester-block+.academic-semester-block{margin-top:16px;border-top:1px solid var(--line)}
+.academic-semester-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.academic-semester-head h3{margin:0;font-family:Manrope,sans-serif;font-size:15px;font-weight:800}
+.academic-semester-head>span{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.academic-semester-head .btn,.academic-year-actions .btn{min-height:34px;padding:7px 11px;font-size:12px}
+.academic-unassigned-block{margin-top:16px;padding:18px;border:1px dashed var(--line);border-radius:16px;background:var(--surface-2)}
+.academic-unassigned-block .academic-semester-head{margin-bottom:12px}
+@media(max-width:600px){
+ .academic-year-summary{min-height:58px;padding:14px}
+ .academic-year-title{font-size:16px}
+ .academic-year-content{padding:0 13px 15px}
+ .academic-year-actions{justify-content:flex-start}
+ .academic-semester-head{align-items:flex-start;flex-direction:column}
+ .academic-semester-head>span{justify-content:flex-start;width:100%}
+ .academic-semester-head .btn{flex:0 1 auto}
+ .academic-unassigned-block{padding:14px}
+}
