@@ -1538,3 +1538,9 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 
 /* Separación sutil entre los bloques de años */
 .academic-years-section #academic-year-list{display:grid;gap:8px}
+
+
+/* Indicador desplegable animado para los semestres, igual al de los años */
+.academic-semester-head{display:flex;align-items:center}
+.academic-semester-head::before{content:"";width:9px;height:9px;margin-right:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .18s ease;flex:none}
+.academic-semester-block[open]>.academic-semester-head::before{transform:rotate(45deg)}
