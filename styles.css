@@ -1489,7 +1489,7 @@ button.calendar-day{cursor:pointer}.calendar-day:hover{background:var(--surface)
 }
 
 .academic-year-block{border-color:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 72%,var(--line));border-left:5px solid var(--academic-group-color,#DCCFF5)}
-.academic-year-block[open]>.academic-year-summary{background:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 20%,var(--surface))}
+.academic-year-summary{background:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 20%,var(--surface))}
 .academic-year-content{border-top-color:color-mix(in srgb,var(--academic-group-color,#DCCFF5) 45%,var(--line))}
 .academic-semester-block{position:relative;margin-top:13px;padding:0 0 12px 14px;border:1px solid color-mix(in srgb,var(--academic-group-color,#DCCFF5) 70%,var(--line));border-left:4px solid var(--academic-group-color,#DCCFF5);border-radius:13px;background:var(--surface)}
 .academic-semester-block+.academic-semester-block{margin-top:13px;border-top:1px solid color-mix(in srgb,var(--academic-group-color,#DCCFF5) 70%,var(--line))}
